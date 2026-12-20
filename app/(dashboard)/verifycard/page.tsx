@@ -461,7 +461,7 @@ export default function VerifyCardPage() {
                 e.preventDefault();
                 const digits = cardDigits.replace(/\D/g, "").trim();
                 // const fullNumber = `${(cardPrefix || "KCP").toUpperCase()}-${digits}`;
-                const fullNumber = `KHF-${digits}`;
+                const fullNumber = `KCP-${digits}`;
                 setQueriedNumber(fullNumber);
                 setBusy(true);
                 setErrorMessage(null);

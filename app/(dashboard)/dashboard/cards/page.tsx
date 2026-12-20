@@ -81,7 +81,7 @@ export default function CardsPage() {
       <div className="panel flex-1 min-h-0 flex flex-col overflow-hidden">
         <div className="shrink-0 p-4 sm:p-5 border-b border-gray-300 bg-white flex flex-wrap items-center justify-between gap-3">
           <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-black tabular-nums">
-            Total Issued Cards: {filteredCards.length} 
+            Total Issued Cards: {filteredCards.length}
           </span>
           <div className="relative w-full sm:w-64">
             <Search
@@ -101,10 +101,10 @@ export default function CardsPage() {
         </div>
 
         <div className="flex-1 min-h-0 overflow-auto flex flex-col">
-          <table className="w-full">
+          <table className="w-full ">
             <thead className="sticky top-0 z-10">
               <tr>
-                <th>Card Number</th>
+                <th className="w-[140px]">Card Number</th>
                 <th>Member</th>
                 <th>Branch</th>
                 <th>Expiry Date</th>
@@ -123,8 +123,8 @@ export default function CardsPage() {
                       key={c.id}
                       className="bg-white hover:bg-slate-100 transition-colors"
                     >
-                      <td>
-                        <span className="inline-block px-3 py-1 rounded-lg bg-black text-white font-bold text-xs tabular-nums">
+                      <td className="w-[140px] whitespace-nowrap">
+                        <span className="inline-block w-[140px] text-center truncate px-3 py-1 rounded-lg bg-black text-white font-bold text-xs tabular-nums">
                           {c?.number || "—"}
                         </span>
                       </td>
