@@ -97,7 +97,7 @@ export default function AdminsPage() {
             <thead className="sticky top-0 z-10">
               <tr>
                 <th>Name</th>
-                <th>Branch</th>
+                <th>Area</th>
                 <th>Username</th>
                 <th>Status</th>
                 <th>Action</th>

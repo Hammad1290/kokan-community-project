@@ -24,7 +24,7 @@ export const memberSchema = z.object({
   fullName: requiredText,
   surName: requiredText,
   age: z.coerce.number().int().min(1, "Age must be at least 1").max(120),
-  branch: z.enum(branchValues, { message: "Select a valid branch" }),
+  branch: z.enum(branchValues, { message: "Select a valid area" }),
   gender: z.enum(genders, { message: "Select a valid gender" }),
   email: z.string().trim().email("Enter a valid email").max(150),
   phone: z
@@ -37,7 +37,7 @@ export const memberSchema = z.object({
 });
 
 /**
- * Validation schema for creating or editing branch admin accounts.
+ * Validation schema for creating or editing area admin accounts.
  */
 export const staffSchema = memberSchema
   .omit({ bloodGroup: true, NotAMember: true })
@@ -46,8 +46,8 @@ export const staffSchema = memberSchema
       .string()
       .trim()
       .regex(
-        /^(kcp|khf)@[A-Za-z0-9_.-]{3,40}$/i,
-        "Username must start with kcp@ (or existing khf@) followed by 3-40 valid characters",
+        /^kcp@[A-Za-z0-9_.-]{3,40}$/i,
+        "Username must start with kcp@ followed by 3-40 valid characters",
       ),
     password: z
       .string()

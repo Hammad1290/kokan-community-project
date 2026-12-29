@@ -2,6 +2,7 @@ import Link from "next/link";
 import TopBar from "@/components/website/layout/TopBar";
 import Header from "@/components/website/layout/Header";
 import Footer from "@/components/website/layout/Footer";
+import Image from "next/image";
 
 export const metadata = {
   title: "Bahadurabad Kokan | Kokan Community Pakistan",
@@ -57,7 +58,7 @@ export default function Page() {
               </Link>
               <Link
                 className="rounded-full border border-white/30 px-4 py-2 text-sm hover:bg-white/10"
-                href="/communities/foundation"
+                href="/communities/khf"
               >
                 Kokan Help Foundation
               </Link>
@@ -69,9 +70,9 @@ export default function Page() {
               </Link>
               <Link
                 className="rounded-full border border-white/30 px-4 py-2 text-sm hover:bg-white/10"
-                href="/communities/sahara"
+                href="/communities/landhi"
               >
-                Kokan Sahara
+                Kokan Community Landhi
               </Link>
             </div>
             <p className="text-amber-300 uppercase text-xs font-bold tracking-widest">
@@ -99,10 +100,11 @@ export default function Page() {
               </h2>
               <p className="text-slate-600 leading-8">
                 For decades, families in Bahadurabad and adjoining blocks have
-                maintained a close-knit community identity rooted in hospitality,
-                neighborly care, and shared heritage. Yet many households still
-                faced challenges finding centralized support for university
-                fees, hospital bills, or monthly household essentials.
+                maintained a close-knit community identity rooted in
+                hospitality, neighborly care, and shared heritage. Yet many
+                households still faced challenges finding centralized support
+                for university fees, hospital bills, or monthly household
+                essentials.
               </p>
               <p className="text-slate-600 leading-8">
                 Through <strong>Kokan Community Pakistan</strong>—created by{" "}
@@ -196,6 +198,203 @@ export default function Page() {
             </div>
           </div>
         </section>
+
+       <section className="relative py-20 lg:py-24 bg-slate-50 overflow-hidden border-t border-slate-200">
+  {/* Background decoration */}
+  <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
+  <div className="absolute bottom-0 left-0 w-72 h-72 bg-indigo-100/40 rounded-full blur-3xl pointer-events-none" />
+
+  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    {/* Section Header */}
+    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest mb-5">
+          <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+          Our Leadership Team
+        </div>
+
+        <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+          Landhi Community
+          <span className="block text-blue-700 mt-1">Administration Team</span>
+        </h2>
+
+        <p className="text-slate-500 mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
+          Meet the dedicated administrators committed to serving our
+          community, supporting families, and coordinating assistance.
+        </p>
+      </div>
+
+      <Link
+        href="/contact"
+        className="inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-sm font-bold shadow-lg shadow-slate-900/10 transition-all duration-300 hover:-translate-y-1"
+      >
+        Contact Admin Desk
+        <i className="fa-solid fa-arrow-right text-xs" />
+      </Link>
+    </div>
+
+    {/* Admin Cards */}
+    <div
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      id="home-members-preview"
+    >
+
+      {/* Admin 1 */}
+      <div className="group bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 hover:border-blue-300 transition-all duration-300 hover:-translate-y-1">
+        <div className="flex items-center gap-4">
+         
+<div className="relative shrink-0">
+  <Image
+    src="/images.jpg"
+    alt="Ashfaq Chougle"
+   width={80}
+    height={80}
+    className="w-20 h-20 rounded-2xl object-cover object-top shadow-md shadow-blue-900/15"
+  />
+  <span
+    className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center"
+    title="Verified Admin"
+  >
+    <i className="fa-solid fa-check text-[9px] text-white" />
+  </span>
+</div>
+
+          <div className="min-w-0">
+            <span className="inline-block text-[10px] uppercase tracking-widest font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full mb-1.5">
+              Core Admin
+            </span>
+            <h3 className="font-heading text-lg font-extrabold text-slate-900 truncate">
+              Ashfaq Chougle
+            </h3>
+            <p className="text-xs text-slate-500 truncate">
+              Landhi Community Administration
+            </p>
+          </div>
+        </div>
+
+        {/* Clickable Contact Bar */}
+        <a
+         
+          className="mt-6 flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 group-hover:bg-blue-50/70 group-hover:border-blue-200 transition-colors duration-200"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm border border-slate-100 flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-phone text-xs" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold leading-none mb-1">
+                Phone Number
+              </p>
+              <p className="text-sm font-bold text-slate-800 tabular-nums">
+                0300-2021248
+              </p>
+            </div>
+          </div>
+          </a>
+      </div>
+
+      {/* Admin 2 */}
+      <div className="group bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm hover:shadow-xl hover:shadow-indigo-900/5 hover:border-indigo-300 transition-all duration-300 hover:-translate-y-1">
+        <div className="flex items-center gap-4">
+          <div className="relative shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-900 flex items-center justify-center text-white text-xl font-extrabold shadow-md shadow-indigo-900/15">
+              WK
+            </div>
+            <span
+              className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center"
+              title="Verified Admin"
+            >
+              <i className="fa-solid fa-check text-[9px] text-white" />
+            </span>
+          </div>
+
+          <div className="min-w-0">
+            <span className="inline-block text-[10px] uppercase tracking-widest font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full mb-1.5">
+              Core Admin
+            </span>
+            <h3 className="font-heading text-lg font-extrabold text-slate-900 truncate">
+              Waseem Khot
+            </h3>
+            <p className="text-xs text-slate-500 truncate">
+              Landhi Community Administration
+            </p>
+          </div>
+        </div>
+
+        {/* Clickable Contact Bar */}
+        <a
+         
+          className="mt-6 flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 group-hover:bg-indigo-50/70 group-hover:border-indigo-200 transition-colors duration-200"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm border border-slate-100 flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-phone text-xs" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold leading-none mb-1">
+                Phone Number
+              </p>
+              <p className="text-sm font-bold text-slate-800 tabular-nums">
+                0316-1061220
+              </p>
+            </div>
+          </div>
+           </a>
+      </div>
+
+      {/* Admin 3 */}
+      <div className="group bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm hover:shadow-xl hover:shadow-amber-900/5 hover:border-amber-300 transition-all duration-300 hover:-translate-y-1">
+        <div className="flex items-center gap-4">
+          <div className="relative shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center text-white text-xl font-extrabold shadow-md shadow-orange-900/15">
+              SB
+            </div>
+            <span
+              className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center"
+              title="Verified Admin"
+            >
+              <i className="fa-solid fa-check text-[9px] text-white" />
+            </span>
+          </div>
+
+          <div className="min-w-0">
+            <span className="inline-block text-[10px] uppercase tracking-widest font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full mb-1.5">
+              Core Admin
+            </span>
+            <h3 className="font-heading text-lg font-extrabold text-slate-900 truncate">
+              Shakeel Barger
+            </h3>
+            <p className="text-xs text-slate-500 truncate">
+              Landhi Community Administration
+            </p>
+          </div>
+        </div>
+
+        {/* Clickable Contact Bar */}
+        <a
+        
+          className="mt-6 flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 group-hover:bg-amber-50/70 group-hover:border-amber-200 transition-colors duration-200"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 shadow-sm border border-slate-100 flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-phone text-xs" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold leading-none mb-1">
+                Phone Number
+              </p>
+              <p className="text-sm font-bold text-slate-800 tabular-nums">
+                0343-3089373
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
       </main>
       <Footer />
     </>

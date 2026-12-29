@@ -317,7 +317,7 @@ export default function MemberCardFormPage() {
             style={{ color: COLORS.text }}
           >
             Online applications are temporarily paused by administration.
-            Please contact your nearest community branch office.
+            Please contact your nearest community area office.
           </p>
         </div>
       ) : result ? (
@@ -372,7 +372,7 @@ export default function MemberCardFormPage() {
             }
 
             if (!branch || !gender || !bloodGroup) {
-              toast.error("Please select branch, gender, and blood group");
+              toast.error("Please select area, gender, and blood group");
               return;
             }
 
@@ -586,7 +586,7 @@ export default function MemberCardFormPage() {
 
                 <div>
                   <label style={labelStyle}>
-                    Branch {requiredMark}
+                    Area {requiredMark}
                   </label>
 
                   <Select
@@ -603,7 +603,7 @@ export default function MemberCardFormPage() {
                         : null
                     }
                     onChange={(opt) => setBranch(opt?.value || "")}
-                    placeholder="Select Branch"
+                    placeholder="Select Area"
                   />
                 </div>
 

@@ -145,6 +145,12 @@ export default function PrivilegeCardForm() {
   const [bloodGroup, setBloodGroup] = useState("");
 
   const submissionKeyRef = useRef("");
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!result) return;
+    successRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [result]);
 
   useEffect(() => {
     callApi<{ allowPublicApplications: boolean }>("public/settings")
@@ -237,23 +243,41 @@ export default function PrivilegeCardForm() {
           className="text-2xl sm:text-3xl font-extrabold tracking-tight"
           style={{ color: COLORS.navy }}
         >
-          Community Discount Card Application
+          Kokan Community Family Registration Form
         </h1>
 
         <p
           className="mt-3 text-sm max-w-xl mx-auto leading-relaxed"
           style={{ color: COLORS.text }}
         >
-          Register once to receive your official Community Discount Card
-          for verified concessions at partner{" "}
+          One card supports the whole family — if any one member has the card,
+          any family member can use it for discounts. Signed university partner:{" "}
           <strong style={{ color: COLORS.primaryDark }}>
-            Schools, Universities, Hospitals, and Blood Banks
-          </strong>.
+            Al-Kawthar University
+          </strong>
+          . Schools, laboratories, and medical stores are coming soon.
         </p>
       </div>
 
       {/* Benefit Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+        <div style={featureStyle}>
+          <div style={iconBoxStyle}>
+            <GraduationCap size={21} />
+          </div>
+          <div>
+            <p
+              className="text-sm font-bold"
+              style={{ color: COLORS.navy }}
+            >
+              Al-Kawthar University
+            </p>
+            <p className="text-xs mt-1" style={{ color: COLORS.muted }}>
+              Signed &amp; Active Partner
+            </p>
+          </div>
+        </div>
+
         <div style={featureStyle}>
           <div style={iconBoxStyle}>
             <Plus size={21} />
@@ -263,10 +287,10 @@ export default function PrivilegeCardForm() {
               className="text-sm font-bold"
               style={{ color: COLORS.navy }}
             >
-              Partner Hospitals
+              Labs &amp; Medical Stores
             </p>
             <p className="text-xs mt-1" style={{ color: COLORS.muted }}>
-              Up to 40% OPD &amp; Lab Relief
+              Partnerships In Progress
             </p>
           </div>
         </div>
@@ -280,27 +304,10 @@ export default function PrivilegeCardForm() {
               className="text-sm font-bold"
               style={{ color: COLORS.navy }}
             >
-              Blood Banks
+              Whole Family Coverage
             </p>
             <p className="text-xs mt-1" style={{ color: COLORS.muted }}>
-              Priority Screening &amp; Waivers
-            </p>
-          </div>
-        </div>
-
-        <div style={featureStyle}>
-          <div style={iconBoxStyle}>
-            <GraduationCap size={21} />
-          </div>
-          <div>
-            <p
-              className="text-sm font-bold"
-              style={{ color: COLORS.navy }}
-            >
-              Community Schools &amp; Universities
-            </p>
-            <p className="text-xs mt-1" style={{ color: COLORS.muted }}>
-              Up to 50% Tuition Concession
+              Schools &amp; More Coming Soon
             </p>
           </div>
         </div>
@@ -330,13 +337,14 @@ export default function PrivilegeCardForm() {
             style={{ color: COLORS.text }}
           >
             Online applications are temporarily paused by administration.
-            Please contact your nearest community branch office.
+            Please contact your nearest community area office.
           </p>
         </div>
       ) : result ? (
         /* Successful Submission */
         <div
-          className="p-8 sm:p-10 text-center space-y-4"
+          ref={successRef}
+          className="p-8 sm:p-10 text-center space-y-4 scroll-mt-24"
           style={cardStyle}
         >
           <div
@@ -385,7 +393,7 @@ export default function PrivilegeCardForm() {
             }
 
             if (!branch || !gender || !bloodGroup) {
-              toast.error("Please select branch, gender, and blood group");
+              toast.error("Please select area, gender, and blood group");
               return;
             }
 
@@ -599,7 +607,7 @@ export default function PrivilegeCardForm() {
 
                 <div>
                   <label style={labelStyle}>
-                    Branch {requiredMark}
+                    Area {requiredMark}
                   </label>
 
                   <Select
@@ -616,7 +624,7 @@ export default function PrivilegeCardForm() {
                         : null
                     }
                     onChange={(opt) => setBranch(opt?.value || "")}
-                    placeholder="Select Branch"
+                    placeholder="Select Area"
                   />
                 </div>
 

@@ -59,6 +59,9 @@ export function ProfileFormLayout({
   const [surNameVal, setSurNameVal] = useState<string>(
     safeInitial?.surName || "",
   );
+  const [usernameSuffix, setUsernameSuffix] = useState<string>(() =>
+    String(safeInitial?.username || "").replace(/^kcp@/i, ""),
+  );
   const [notAMember, setNotAMember] = useState<boolean>(
     Boolean(safeInitial?.notAMember),
   );
@@ -79,6 +82,9 @@ export function ProfileFormLayout({
     setFile(null);
     setFullNameVal(safeInitial?.fullName || "");
     setSurNameVal(safeInitial?.surName || "");
+    setUsernameSuffix(
+      String(safeInitial?.username || "").replace(/^kcp@/i, ""),
+    );
     setNotAMember(Boolean(safeInitial?.notAMember));
     setChoices({
       branch: safeInitial?.branch || "",
@@ -123,6 +129,9 @@ export function ProfileFormLayout({
         f.set("gender", choices.gender);
         f.set("fullName", fullNameVal.trim());
         f.set("surName", surNameVal.trim());
+        if (mode !== "member" && !disableUsername) {
+          f.set("username", `kcp@${usernameSuffix.trim()}`);
+        }
         if (mode === "member") {
           f.set("bloodGroup", choices.bloodGroup);
           f.set("NotAMember", notAMember ? "true" : "false");
@@ -268,7 +277,7 @@ export function ProfileFormLayout({
 
           <div className={`block ${readOnly ? "cursor-not-allowed" : ""}`}>
             <span className="label">
-              Branch{reqMark}
+              Area{reqMark}
             </span>
             <Select
               instanceId={`${formId}-branch`}
@@ -287,7 +296,7 @@ export function ProfileFormLayout({
               onChange={(opt) =>
                 setChoices((o) => ({ ...o, branch: opt?.value || "" }))
               }
-              placeholder="Select Branch"
+              placeholder="Select Area"
             />
           </div>
 
@@ -342,12 +351,39 @@ export function ProfileFormLayout({
               }`}
             >
               <span className="label">Username</span>
-              <input
-                name="username"
-                defaultValue={safeInitial?.username || "kcp@"}
-                required={!readOnly && !disableUsername}
-                disabled={readOnly || disableUsername}
-              />
+              {readOnly || disableUsername ? (
+                <input
+                  name="username"
+                  value={safeInitial?.username || `kcp@${usernameSuffix}`}
+                  required={false}
+                  disabled
+                />
+              ) : (
+                <div className="flex items-center w-full min-h-[46px] rounded-xl border border-[#D1D5DB] bg-white overflow-hidden transition focus-within:border-[#2563EB] focus-within:shadow-[0_0_0_3px_rgba(37,99,235,0.18)]">
+                  <span
+                    className="h-[46px] px-3 flex items-center text-[15px] font-bold text-black bg-slate-100 border-r border-[#D1D5DB] select-none shrink-0"
+                    aria-hidden="true"
+                  >
+                    kcp@
+                  </span>
+                  <input
+                    name="usernameSuffix"
+                    value={usernameSuffix}
+                    onChange={(e) =>
+                      setUsernameSuffix(
+                        e.target.value.replace(/^kcp@/i, ""),
+                      )
+                    }
+                    placeholder="Username"
+                    required
+                    minLength={3}
+                    maxLength={40}
+                    pattern="[A-Za-z0-9_.-]{3,40}"
+                    title="3-40 characters: letters, numbers, underscore, dot, or hyphen"
+                    className="flex-1 min-w-0 !border-0 !rounded-none !shadow-none !bg-transparent focus:!shadow-none focus:!border-0"
+                  />
+                </div>
+              )}
             </label>
           )}
 

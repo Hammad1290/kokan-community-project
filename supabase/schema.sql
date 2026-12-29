@@ -256,6 +256,9 @@ declare
   v_years integer := 1;
   v_prefix text := 'KCP';
   v_clean_prefix text;
+  v_area_code text;
+  v_member_digit text;
+  v_random_digits text;
   v_digits text;
   v_card_number text;
   v_exists boolean;
@@ -268,11 +271,11 @@ begin
   for update;
 
   if not found then
-    raise exception 'KHF_ERR:404:Request not found';
+    raise exception 'KCP_ERR:404:Request not found';
   end if;
 
   if v_req.status in ('approved', 'rejected') then
-    raise exception 'KHF_ERR:409:Request already processed';
+    raise exception 'KCP_ERR:409:Request already processed';
   end if;
 
   select
@@ -287,12 +290,20 @@ begin
     v_clean_prefix := 'KCP';
   end if;
 
-  for i in 1..10 loop
-    v_digits := lpad(
-      ((('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))::bit(32)::bigint & 2147483647) % 1000000000)::text,
-      9,
+  v_area_code := trim(coalesce(v_req.branch, ''));
+  if v_area_code !~ '^[0-9]{2}$' then
+    v_area_code := '59';
+  end if;
+
+  v_member_digit := case when coalesce(v_req.not_a_member, false) then '0' else '1' end;
+
+  for i in 1..20 loop
+    v_random_digits := lpad(
+      ((('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))::bit(32)::bigint & 2147483647) % 1000000)::text,
+      6,
       '0'
     );
+    v_digits := v_area_code || v_member_digit || v_random_digits;
     v_card_number := v_clean_prefix || '-' || v_digits;
 
     select exists(
@@ -300,8 +311,8 @@ begin
     ) into v_exists;
 
     exit when not v_exists;
-    if i = 10 then
-      raise exception 'KHF_ERR:500:Could not generate unique card number';
+    if i = 20 then
+      raise exception 'KCP_ERR:500:Could not generate unique card number';
     end if;
   end loop;
 

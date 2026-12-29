@@ -18,12 +18,12 @@ insert into public.superadmins (
   phone,
   address
 ) values (
-  'khf@Rizwan123',
+  'kcp@SuperAdmin',
   '$2b$12$/5VGiiXjMzaMj4OiSr7geuE1tUGaNCccQGzt4lyLNLTElT2dDRPAC',
   'First',
   'Last',
   30,
-  'KHI',
+  '92',
   'Male',
   'superadmin@community.org',
   '0300-0000000',

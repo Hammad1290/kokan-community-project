@@ -56,13 +56,17 @@ try {
   const password = await rl.question("Password (min 8 chars): ");
   const fullName = (await rl.question("Full Name: ")).trim();
   const surName = (await rl.question("Sur Name: ")).trim();
-  const branch = ((await rl.question("Branch (KHI/HYD/ISB/LHR) [KHI]: ")).trim() || "KHI").toUpperCase();
+  const branch = (
+  await rl.question(
+    "Area code (52=North Karachi, 53=Surjani, 54=Landhi, 55=Korangi, 56=Keamari, 57=Baldiya, 58=Malir, 59=Other Area) [52]: "
+  )
+).trim() || "52";
   const email = (await rl.question("Email [superadmin@community.org]: ")).trim() || "superadmin@community.org";
   const phone = (await rl.question("Phone [0300-0000000]: ")).trim() || "0300-0000000";
   const address = (await rl.question("Address [Head Office]: ")).trim() || "Head Office";
 
-  if (!/^(kcp|khf)@[A-Za-z0-9_.-]{3,40}$/i.test(username)) {
-    throw new Error("Username must start with kcp@ (or khf@) followed by 3-40 valid characters.");
+  if (!/^kcp@[A-Za-z0-9_.-]{3,40}$/i.test(username)) {
+    throw new Error("Username must start with kcp@ followed by 3-40 valid characters.");
   }
   if (password.length < 8) {
     throw new Error("Password must be at least 8 characters.");

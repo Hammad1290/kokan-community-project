@@ -2,41 +2,39 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import ScrollReveal from "@/components/website/ScrollReveal";
 
 const FAQS = [
   {
     question:
-      "Who created Kokan Community Pakistan and who can apply for membership?",
+      "Who started Kokan Community Pakistan (KCP) and how is it connected to KHF?",
     answer:
-      "Kokan Community Pakistan is a welfare community created by Kokan Help Foundation (KCP). Even though our wider community includes smaller groups such as Bahadurabad Kokan, Kokan Sahara, and others, anyone belonging to any of these communities—or any deserving family in need—can apply once through our platform.",
+      "Kokan Community Pakistan (KCP) was initiated by Kokan Help Foundation (KHF). Our wider community in Pakistan originates from Manora and spread across different areas, where local communities work independently to support poor and needy families. KCP is a new shared platform inviting those communities to contribute together and serve families with the Family Support Discount Card.",
   },
   {
-    question: "What discounts are included in the Privilege Discount Card?",
+    question: "Which communities have joined Kokan Community Pakistan so far?",
     answer:
-      "Approved cardholders receive verified concessions at partner schools, colleges, and universities (for student tuition relief), along with discounted consultations, diagnostic lab tests, medicines, and medical procedures at partner hospitals and clinics.",
+      "Right now, Kokan Community Landhi has officially joined Kokan Community Pakistan alongside our founding organization, Kokan Help Foundation (KHF). We warmly invite other area-wise Kokani communities across Pakistan to join the platform — every community that joins receives its own dedicated profile on KCP.",
+  },
+  {
+    question: "How does the Family Support Discount Card work?",
+    answer:
+      "This is a Family Support Card — if any one member in a family holds the KCP Discount Card, any member of that family can use it to receive available discounts at our signed partner institutions.",
+  },
+  {
+    question: "Which institutions currently accept the KCP Discount Card?",
+    answer:
+      "Currently, Al-Kawthar University is our officially signed university partner for the Discount Card. We are actively working on agreements with schools, diagnostic laboratories, and medical stores, and we will share those partner names as soon as they are signed.",
   },
   {
     question: "How do I apply for the Discount Card?",
     answer:
-      "You simply submit the online application form on our Privilege Card page with your personal details, contact information, residential address, and a clear passport-size photograph. Our admin team reviews and verifies your application before issuing your official card.",
+      "Simply submit the online application form on our Privilege Card page with your personal details, contact information, residential address, and a clear passport-size photograph. Our admin team reviews and verifies every application before issuing your card.",
   },
   {
-    question:
-      "Do I need to apply separately through Bahadurabad Kokan or Kokan Sahara?",
+    question: "Will more services be added in the future?",
     answer:
-      "No. Whether your family belongs to Kokan Help Foundation, Bahadurabad Kokan, Kokan Sahara, or another local community, one single application on this website covers your Discount Card and welfare verification.",
-  },
-  {
-    question:
-      "How does Kokan Help Foundation support needy families with ration and essential items?",
-    answer:
-      "KCP maintains a dedicated ration and food-security program for low-income households, widows, daily-wage earners, and senior citizens. After discreet verification, deserving families receive monthly ration packs, essential household items, and seasonal Ramadan food hampers with complete respect and privacy.",
-  },
-  {
-    question:
-      "What other humanitarian and educational services does KCP provide?",
-    answer:
-      "Alongside the Discount Card and ration drives, Kokan Help Foundation provides emergency ambulance transport, urgent medical supplies, emergency financial relief, dignified burial (Kafan & Dafan) services, and skill development through our IT and English Language Institute.",
+      "Yes. The Family Support Discount Card is our first initiated service under Kokan Community Pakistan. As our platform grows and more communities join, we plan to introduce additional community support services over time.",
   },
 ];
 
@@ -50,25 +48,27 @@ export default function FaqSection() {
   return (
     <section className="py-20 bg-white border-t border-slate-100" id="faq">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider">
             Frequently Asked Questions
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3">
-            Clear Answers on Discount Cards &amp; Welfare Support
+            Clear Answers on the Family Support Discount Card
           </h2>
           <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
-            Click any question below to view how Kokan Help Foundation&apos;s
-            new community platform serves members across all communities.
+            Learn how Kokan Community Pakistan works, who has joined so far, and
+            how your family can benefit from our signed and upcoming partners.
           </p>
         </div>
+        </ScrollReveal>
 
         <div className="space-y-4">
           {FAQS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
+              <ScrollReveal key={item.question} delay={index * 0.06} yOffset={16}>
               <div
-                key={item.question}
                 className={`rounded-2xl border transition-all duration-200 ${
                   isOpen
                     ? "bg-blue-50/40 border-brand-blue/40 shadow-card"
@@ -116,10 +116,12 @@ export default function FaqSection() {
                   </div>
                 )}
               </div>
+              </ScrollReveal>
             );
           })}
         </div>
 
+        <ScrollReveal delay={0.1}>
         <div className="mt-10 text-center">
           <Link
             href="/privilege-card"
@@ -129,6 +131,7 @@ export default function FaqSection() {
             <span>Apply for Your Privilege Discount Card</span>
           </Link>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

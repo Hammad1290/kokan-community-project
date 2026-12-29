@@ -76,12 +76,12 @@ export function Certificate({ data }: { data: VerifiedCardCertificate }) {
                 <h3 className="text-xl font-extrabold text-black">
                   {full || "—"}
                 </h3>
-                <p className="text-sm text-black">
-                  Branch:{" "}
+                {/* <p className="text-sm text-black">
+                  Area:{" "}
                   <strong className="text-black">
                     {getBranchLabel(data?.branch)}
                   </strong>
-                </p>
+                </p> */}
               </div>
               <div className="sm:text-right">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-black block">
@@ -132,14 +132,13 @@ export function Certificate({ data }: { data: VerifiedCardCertificate }) {
 
         <div className="relative pt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3.5">
-            <div className="w-16 h-16 rounded-full border-2 border-dashed border-[#2563EB] bg-[#EFF6FF]/60 flex flex-col items-center justify-center text-center p-1 shrink-0">
-              <span className="text-[8px] font-extrabold uppercase tracking-tighter text-[#1D4ED8] leading-tight">
-                OFFICIAL SEAL
-              </span>
-              <span className="text-[9px] font-black text-[#2563EB] leading-none my-0.5">
-                VERIFIED
-              </span>
-            </div>
+            <Image
+  src="/khf-logo.png"
+  alt="Official Logo"
+  width={64}
+  height={64}
+  className="w-16 h-16 object-contain shrink-0"
+/>
             <div className="text-sm">
               <p className="font-bold text-black">Kokan Help Foundation</p>
               <p className="text-xs text-black">
@@ -156,12 +155,12 @@ export function Certificate({ data }: { data: VerifiedCardCertificate }) {
           </div>
 
           <div className="text-center sm:text-right">
-            <div className="inline-block px-4 pb-1 border-b border-slate-300">
-              <img
+            <div className="inline-block px-4 pb-1 ">
+             {/*  <img
                 src={community.signature}
                 alt="Authorized Signature"
                 className="w-36 h-10 object-contain mx-auto sm:ml-auto"
-              />
+              /> */}
             </div>
             <p className="text-sm font-bold text-black mt-1">
               Authorized Representative

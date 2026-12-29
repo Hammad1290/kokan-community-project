@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 /**
  * POST /api/auth/logout
- * Deletes the active server-side session row and clears the `khf_session` cookie.
+ * Deletes the active server-side session row and clears the `kcp_session` cookie.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     unwrapDb(await supabase.from("sessions").delete().eq("id", staff.sid));
 
     const res = jsonOk(null);
-    res.cookies.delete("khf_session");
+    res.cookies.delete("kcp_session");
     return res;
   } catch (err) {
     return jsonError(err);

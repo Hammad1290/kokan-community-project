@@ -1,18 +1,273 @@
 import Link from "next/link";
+import Image from "next/image";
 import TopBar from "@/components/website/layout/TopBar";
 import Header from "@/components/website/layout/Header";
 import Marquee from "@/components/website/layout/Marquee";
 import Footer from "@/components/website/layout/Footer";
-import FallbackImage from "@/components/website/FallbackImage";
 import FoundingCommunitiesSlider from "@/components/website/FoundingCommunitiesSlider";
 import ProjectsShowcase from "@/components/website/ProjectsShowcase";
 import FaqSection from "@/components/website/FaqSection";
+import ScrollReveal from "@/components/website/ScrollReveal";
 
 export const metadata = {
-  title: "Kokan Community Pakistan | Created by Kokan Help Foundation",
+  title: "Kokan Community Pakistan | Started by Kokan Help Foundation (KHF)",
   description:
-    "Created by Kokan Help Foundation — an inclusive community platform offering Privilege Discount Cards for schools, universities, and hospitals alongside ration and welfare support.",
+    "Kokan Community Pakistan (KCP) — started by Kokan Help Foundation (KHF), inviting area-wise communities across Pakistan to serve families with our Family Support Discount Card.",
 };
+
+// Dynamic homepage content — edit text, images, partners, or members here.
+const HOME_IMAGES = {
+  heroBg: "/images/hero-community.jpg",
+  aboutMain: "/images/about-heritage.jpg",
+  aboutInset: "/images/family-support.jpg",
+  universityCard: "/images/university-partner.jpg",
+  familyCardVisual: "/images/family-support.jpg",
+};
+
+const HOME_STATS = [
+  {
+    value: "KHF",
+    label: "Started By Kokan Help Foundation",
+    color: "text-white",
+  },
+  {
+    value: "1 Card",
+    label: "Valid for the Whole Family",
+    color: "text-amber-400",
+  },
+  {
+    value: "Active",
+    label: "Al-Kawthar University Signed",
+    color: "text-emerald-400",
+  },
+];
+
+const PRESIDENT_INFO = {
+  name: "Rizwan Saeed Bharday",
+  initials: "RS",
+  photo: "/members/rizwan-sayeed-edit.png", // Add a photo path (e.g. "/images/president.jpg") to display an image instead of initials
+  badge: "President",
+  subtitle: "Kokan Community Pakistan & Kokan Help Foundation (KHF)",
+  description:
+    "Originating from Manora, Kokani communities across Pakistan grew area-wise to help families in need. Under the leadership of Kokan Help Foundation (KHF), Kokan Community Pakistan (KCP) was launched to invite willing communities together and serve families with the Family Support Discount Card — beginning with Kokan Community Landhi joining our journey.",
+  highlights: [
+    {
+      label: "First Initiative",
+      value: "Family Support Discount Card",
+      labelClass: "text-amber-300",
+    },
+    {
+      label: "Initiated By",
+      value: "Kokan Help Foundation (KHF)",
+      labelClass: "text-emerald-300",
+    },
+    {
+      label: "Signed University",
+      value: "Al-Kawthar University",
+      labelClass: "text-blue-200",
+    },
+  ],
+};
+
+const INVOLVEMENT_WAYS = [
+  {
+    id: "join-community",
+    icon: "fa-users",
+    iconBgClass: "bg-emerald-50 text-emerald-700",
+    linkClass: "text-emerald-700 hover:text-emerald-900",
+    title: "Bring Your Community",
+    description:
+      "Are you part of an area-wise Kokani community in Pakistan? Join KCP to receive your community profile and serve families together.",
+    ctaLabel: "Join With Your Community",
+    href: "/contact",
+  },
+  {
+    id: "education-partner",
+    icon: "fa-graduation-cap",
+    iconBgClass: "bg-blue-50 text-brand-blue",
+    linkClass: "text-brand-blue hover:text-brand-navy",
+    title: "Schools & Universities",
+    description:
+      "Al-Kawthar University has already signed with us. Schools and educational institutes interested in supporting families are welcome to partner.",
+    ctaLabel: "Partner With Education Desk",
+    href: "/contact",
+  },
+  {
+    id: "health-partner",
+    icon: "fa-flask-vial",
+    iconBgClass: "bg-amber-50 text-amber-700",
+    linkClass: "text-amber-700 hover:text-amber-900",
+    title: "Labs & Medical Stores",
+    description:
+      "We are actively expanding our Discount Card panel to include diagnostic laboratories and medical stores for cardholder families.",
+    ctaLabel: "Become a Discount Partner",
+    href: "/contact",
+  },
+];
+
+const SERVICE_CARDS = [
+  {
+    id: "university-signed",
+    image: HOME_IMAGES.universityCard,
+    imageAlt:
+      "University campus representing Al-Kawthar University partnership",
+    badge: "Signed & Active",
+    badgeBgClass: "bg-emerald-600",
+    icon: "fa-graduation-cap",
+    iconWrapClass: "bg-emerald-50 text-emerald-700",
+    title: "Al-Kawthar University",
+    description:
+      "Our first officially signed university partner accepting the KCP Family Support Discount Card. Any eligible family member can benefit using the family card.",
+    footerText: "University Partner",
+    footerClass: "text-emerald-700",
+    ctaLabel: "Apply Now",
+    href: "/privilege-card",
+  },
+  {
+    id: "family-coverage",
+    image: HOME_IMAGES.familyCardVisual,
+    imageAlt:
+      "Multi-generational Pakistani family covered by one discount card",
+    badge: "Family Support",
+    badgeBgClass: "bg-brand-blue",
+    icon: "fa-people-roof",
+    iconWrapClass: "bg-blue-50 text-brand-blue",
+    title: "One Card for the Whole Family",
+    description:
+      "This is a Family Support Card — if any one member in a family holds the card, any member of that family can use it to access discounts at signed partners.",
+    footerText: "Whole Family Eligible",
+    footerClass: "text-brand-blue",
+    ctaLabel: "Get Card",
+    href: "/privilege-card",
+  },
+  {
+    id: "upcoming-services",
+    image: HOME_IMAGES.aboutMain,
+    imageAlt: "Community growth representing upcoming discount card categories",
+    badge: "In Progress",
+    badgeBgClass: "bg-amber-600",
+    icon: "fa-handshake-angle",
+    iconWrapClass: "bg-amber-50 text-amber-700",
+    title: "Schools, Labs & Medical Stores",
+    description:
+      "We are actively working on agreements with schools, diagnostic laboratories, and medical stores. Official partner names will be announced as agreements are signed.",
+    footerText: "Coming Soon",
+    footerClass: "text-amber-700",
+    ctaLabel: "See Roadmap",
+    href: "/welfare",
+  },
+];
+
+const CARD_BENEFIT_TILES = [
+  {
+    icon: "fa-building-columns",
+    iconClass: "text-emerald-400",
+    title: "Al-Kawthar University",
+    text: "Our signed university partner currently accepting the Family Support Discount Card.",
+  },
+  {
+    icon: "fa-school",
+    iconClass: "text-blue-300",
+    title: "Schools (In Progress)",
+    text: "Outreach underway to add school discount partnerships for community families.",
+  },
+  {
+    icon: "fa-flask",
+    iconClass: "text-amber-400",
+    title: "Laboratories (In Progress)",
+    text: "Working on agreements with diagnostic laboratories for cardholder families.",
+  },
+  {
+    icon: "fa-pills",
+    iconClass: "text-rose-400",
+    title: "Medical Stores (In Progress)",
+    text: "Building partnerships with medical stores, with more services planned ahead.",
+  },
+];
+
+const CARD_STEPS = [
+  {
+    step: "1",
+    color: "bg-brand-royal text-white",
+    title: "Submit Online Form",
+    text: "Fill in your details & upload your photo.",
+  },
+  {
+    step: "2",
+    color: "bg-amber-500 text-brand-dark",
+    title: "KCP Admin Verification",
+    text: "Our admins review & verify your request.",
+  },
+  {
+    step: "3",
+    color: "bg-emerald-500 text-white",
+    title: "Card Ready for Family",
+    text: "Any family member can use it at signed partners.",
+  },
+];
+
+const PARTNER_PILLS = [
+  "Al-Kawthar University (Signed)",
+  "Schools (Coming Soon)",
+  "Laboratories (Coming Soon)",
+  "Medical Stores (Coming Soon)",
+];
+
+const TEAM_PREVIEW = [
+  {
+    id: "rizwan-bharday",
+    name: "Rizwan Saeed Bharday",
+    initials: "RS",
+    photo: "/members/rizwan-sayeed-edit.png",
+    badge: "President",
+    title: "President • KCP & Kokan Help Foundation",
+    phone: "+966-534192406",
+    avatarGradient: "from-brand-navy to-brand-blue",
+    hoverBorderClass: "hover:border-amber-300 hover:shadow-amber-900/5",
+    hoverBgClass: "group-hover:bg-amber-50/70 group-hover:border-amber-200",
+  },
+  {
+    id: "Abdul-Majeed",
+    name: "Abdul Majeed Palnak",
+    initials: "SM",
+    photo: "/members/abdul-majeed-png.png",
+    badge: "Core Admin",
+    title: "Card Verification & Operations",
+    phone: "0330-2262264",
+    avatarGradient: "from-blue-600 to-blue-900",
+    hoverBorderClass: "hover:border-blue-300 hover:shadow-blue-900/5",
+    hoverBgClass: "group-hover:bg-blue-50/70 group-hover:border-blue-200",
+  },
+  {
+    id: "Nadeem-Ahmed",
+    name: "Nadeem Ahmed",
+    initials: "TP",
+    photo: "/members/nadeem-png-edit.jpg",
+    badge: "Core Admin",
+    title: "Partner Coordination & Outreach",
+    phone: "0333-3353554",
+    avatarGradient: "from-emerald-600 to-emerald-900",
+    hoverBorderClass: "hover:border-emerald-300 hover:shadow-emerald-900/5",
+    hoverBgClass: "group-hover:bg-emerald-50/70 group-hover:border-emerald-200",
+  },
+];
+
+const CORE_VALUES = [
+  {
+    id: "open",
+    icon: "fa-handshake-angle",
+    iconClass: "bg-blue-100 text-brand-blue",
+    title: "Open to Communities",
+    text: "Started by KHF and joined by Kokan Community Landhi — inviting more communities to join and contribute.",
+  },
+  {
+    id: "family",
+    icon: "fa-id-card",
+    iconClass: "bg-emerald-100 text-emerald-700",
+    title: "Family Support Card",
+    text: "One card helps the whole family — any family member can use it at signed partners like Al-Kawthar University.",
+  },
+];
 
 export default function Page() {
   return (
@@ -20,224 +275,103 @@ export default function Page() {
       <TopBar />
       <Header />
 
-      <section className={"relative bg-slate-950 text-white overflow-hidden"}>
-        <div className={"absolute inset-0"}>
-          <FallbackImage
-            alt={"Kokan Community Pakistan Welfare"}
-            className={"w-full h-full object-cover opacity-35"}
-            fallbackSrc={
-              "https://placehold.co/1920x900/071E4A/FFFFFF?text=Kokan+Community+Pakistan"
-            }
-            src={
-              "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1920&q=80"
-            }
+      {/* Hero Section */}
+      <section className="relative bg-slate-950 text-white overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src={HOME_IMAGES.heroBg}
+            alt="Kokan Community Pakistan solidarity"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-35"
           />
-          <div
-            className={
-              "absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-navy/90 to-brand-blue/65"
-            }
-          ></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-navy/90 to-brand-blue/65" />
         </div>
 
-        <div
-          className={
-            "relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:pt-10 lg:pb-20"
-          }
-        >
-          <div className={"grid lg:grid-cols-12 gap-12 items-center"}>
-            <div className={"lg:col-span-7 space-y-6"}>
-              <div
-                className={
-                  "inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold text-blue-200"
-                }
-              >
-                <span
-                  className={
-                    "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"
-                  }
-                ></span>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:pt-12 lg:pb-20">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold text-blue-200">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>
-                  Created by Kokan Help Foundation • Open to All Communities
+                  Started by Kokan Help Foundation (KHF) • Open to All
+                  Communities
                 </span>
               </div>
 
-              <h1
-                className={
-                  "font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]"
-                }
-              >
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
                 Together We Care.
                 <br />
-                <span
-                  className={
-                    "text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-white to-amber-300"
-                  }
-                >
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-white to-amber-300">
                   One Platform. A Stronger Future.
                 </span>
               </h1>
 
-              <p
-                className={
-                  "text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed"
-                }
-              >
-                <strong>Kokan Help Foundation (KCP)</strong> has created{" "}
-                <strong>Kokan Community Pakistan</strong> — a welcoming new
-                community platform that includes members from{" "}
-                <em>Bahadurabad Kokan</em>, <em>Kokan Sahara</em>, and other
-                local communities. Any deserving person or family can apply once
-                for our <strong>Privilege Discount Card</strong> for schools,
-                universities, and hospitals, and access monthly ration, food,
-                healthcare, and essential welfare support.
+              <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+                <strong>Kokan Help Foundation (KHF)</strong> has started{" "}
+                <strong>Kokan Community Pakistan (KCP)</strong> — a new platform
+                welcoming area-wise Kokani communities across Pakistan to
+                contribute together. Our first initiated service is the{" "}
+                <strong>Family Support Discount Card</strong> — valid for any
+                member of a cardholder&apos;s family.
               </p>
 
-              <div className={"flex flex-wrap items-center gap-4 pt-2"}>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
-                  href={"/privilege-card"}
-                  className={
-                    "px-7 py-4 rounded-xl bg-brand-royal hover:bg-blue-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-blue-900/40 transition flex items-center gap-2.5"
-                  }
+                  href="/privilege-card"
+                  className="px-7 py-4 rounded-xl bg-brand-royal hover:bg-blue-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-blue-900/40 transition flex items-center gap-2.5"
                 >
-                  <i className={"fa-solid fa-id-card-clip text-lg"}></i>
+                  <i className="fa-solid fa-id-card-clip text-lg" />
                   <span>Apply For Discount Card</span>
                 </Link>
 
                 <Link
-                  href={"/welfare"}
-                  className={
-                    "px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition flex items-center gap-2"
-                  }
+                  href="/welfare"
+                  className="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition flex items-center gap-2"
                 >
-                  <span>Explore KCP Welfare Services</span>
-                  <i className={"fa-solid fa-arrow-right"}></i>
+                  <span>Explore Card Services</span>
+                  <i className="fa-solid fa-arrow-right" />
                 </Link>
               </div>
 
-              <div
-                className={
-                  "pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg"
-                }
-              >
-                <div>
-                  <div
-                    className={"text-2xl sm:text-3xl font-extrabold text-white"}
-                  >
-                    2018
+              <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg">
+                {HOME_STATS.map((stat) => (
+                  <div key={stat.label}>
+                    <div
+                      className={`text-2xl sm:text-3xl font-extrabold ${stat.color}`}
+                    >
+                      {stat.value}
+                    </div>
+                    <div className="text-xs text-blue-200">{stat.label}</div>
                   </div>
-                  <div className={"text-xs text-blue-200"}>KCP Established</div>
-                </div>
-                <div>
-                  <div
-                    className={
-                      "text-2xl sm:text-3xl font-extrabold text-amber-400"
-                    }
-                  >
-                    1 Card
-                  </div>
-                  <div className={"text-xs text-blue-200"}>
-                    Schools, Universities &amp; Hospitals
-                  </div>
-                </div>
-                <div>
-                  <div
-                    className={
-                      "text-2xl sm:text-3xl font-extrabold text-emerald-400"
-                    }
-                  >
-                    All Care
-                  </div>
-                  <div className={"text-xs text-blue-200"}>
-                    Ration, Food &amp; Relief
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
-            <div className={"lg:col-span-5"}>
-              <div
-                className={
-                  "bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
-                }
-              >
-                <div className={"flex items-center justify-between"}>
-                  <span
-                    className={
-                      "text-xs font-bold uppercase tracking-wider text-amber-300"
-                    }
-                  >
-                    Official KCP Privilege Pass
+            <div className="lg:col-span-5">
+              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    Official KCP Family Support Card
                   </span>
-                  <span
-                    className={
-                      "px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30"
-                    }
-                  >
-                    Active 2026
+                  <span className="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+                    Active
                   </span>
                 </div>
-
-                {/* card */}
-
-                {/* <div
-                  className={
-                    "privilege-card-bg rounded-2xl p-5 border border-blue-400/30 shadow-xl"
-                  }
-                >
-                  <div className={"flex justify-between items-start mb-6"}>
-                    <div>
-                      <div
-                        className={
-                          "text-[10px] uppercase tracking-widest text-blue-300"
-                        }
-                      >
-                        Created by Kokan Help Foundation
-                      </div>
-                      <div
-                        className={"font-heading font-bold text-lg text-white"}
-                      >
-                        COMMUNITY DISCOUNT &amp; WELFARE CARD
-                      </div>
-                    </div>
-                    <i
-                      className={"fa-solid fa-wifi rotate-90 text-blue-300/70"}
-                    ></i>
-                  </div>
-
-                  <div className={"flex items-end justify-between"}>
-                    <div>
-                      <div className={"text-[10px] text-slate-300"}>
-                        Open to Members Across All Communities
-                      </div>
-                      <div
-                        className={
-                          "font-mono text-sm tracking-wider text-amber-300 font-bold"
-                        }
-                      >
-                        Community Membership ID
-                      </div>
-                    </div>
-                    <div
-                      className={"bg-white p-1.5 rounded-lg text-brand-dark"}
-                    >
-                      <i className={"fa-solid fa-qrcode text-2xl"}></i>
-                    </div>
-                  </div>
-                </div> */}
 
                 {/* Actual Discount Card Images */}
                 <div className="relative overflow-hidden rounded-2xl shadow-xl border border-white/20 w-full">
                   <style>{`
-        @keyframes cardBackFade {
-          0%, 45% { opacity: 0; }
-          50%, 95% { opacity: 1; }
-          100% { opacity: 0; }
-        }
-        .card-back-fade {
-          animation: cardBackFade 6s ease-in-out infinite;
-        }
-      `}</style>
-
+                    @keyframes cardBackFade {
+                      0%, 45% { opacity: 0; }
+                      50%, 95% { opacity: 1; }
+                      100% { opacity: 0; }
+                    }
+                    .card-back-fade {
+                      animation: cardBackFade 6s ease-in-out infinite;
+                    }
+                  `}</style>
                   <img
                     src="/card_front.png"
                     alt="Kokan Community Pakistan Discount Card - Front"
@@ -246,47 +380,36 @@ export default function Page() {
                   <img
                     src="/card_back.png"
                     alt="Kokan Community Pakistan Discount Card - Back"
-                    className="card-back-fade absolute inset-0 w-full h-full object-contain"
+                    className="card-back-fade absolute inset-0 w-full h-auto object-contain block"
                   />
                 </div>
 
-                <div className={"space-y-3 text-sm text-slate-200"}>
-                  <div className={"flex items-center gap-3"}>
-                    <i
-                      className={"fa-solid fa-circle-check text-emerald-400"}
-                    ></i>
+                <div className="space-y-3 text-sm text-slate-200">
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-circle-check text-emerald-400" />
                     <span>
-                      <strong>Schools &amp; Universities</strong> Tuition Fee
-                      Discounts
+                      <strong>Al-Kawthar University</strong> — Signed Partner
                     </span>
                   </div>
-
-                  <div className={"flex items-center gap-3"}>
-                    <i
-                      className={"fa-solid fa-circle-check text-emerald-400"}
-                    ></i>
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-circle-check text-emerald-400" />
                     <span>
-                      <strong>Partner Hospitals</strong> &amp; Diagnostic Lab
-                      Concessions
+                      <strong>Family Support Card</strong> — Usable by any
+                      family member
                     </span>
                   </div>
-
-                  <div className={"flex items-center gap-3"}>
-                    <i
-                      className={"fa-solid fa-circle-check text-emerald-400"}
-                    ></i>
+                  <div className="flex items-center gap-3">
+                    <i className="fa-solid fa-clock text-amber-300" />
                     <span>
-                      <strong>Monthly Ration, Food</strong> &amp; Essential
-                      Family Relief
+                      <strong>Coming Soon:</strong> Schools, Labs &amp; Medical
+                      Stores
                     </span>
                   </div>
                 </div>
 
                 <Link
-                  href={"/privilege-card"}
-                  className={
-                    "block text-center w-full py-3.5 rounded-xl bg-white text-brand-navy hover:bg-blue-50 font-extrabold text-sm transition shadow-md"
-                  }
+                  href="/privilege-card"
+                  className="block text-center w-full py-3.5 rounded-xl bg-white text-brand-navy hover:bg-blue-50 font-extrabold text-sm transition shadow-md"
                 >
                   Submit Discount Card Form →
                 </Link>
@@ -300,1136 +423,361 @@ export default function Page() {
 
       <Marquee />
 
-      <section
-        className={
-          "py-14 lg:py-16 bg-gradient-to-r from-brand-navy via-brand-blue to-brand-dark text-white relative overflow-hidden"
-        }
-      >
-        <div className={"absolute inset-0 opacity-10 bg-grid-pattern"}></div>
-        <div className={"relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className={"grid lg:grid-cols-12 gap-8 items-center"}>
-            {/* Large Owner Photo Card */}
-            <div className={"lg:col-span-4"}>
-              <div
-                className={
-                  "bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-3.5 shadow-xl"
-                }
-              >
-                <div
-                  className={
-                    "relative h-72 sm:h-80 w-full rounded-2xl overflow-hidden border border-amber-400/50 bg-brand-dark"
-                  }
-                >
-                  <FallbackImage
-                    alt={"Muhammad Haris Kokani"}
-                    className={"w-full h-full object-cover object-top"}
-                    fallbackSrc={
-                      "https://placehold.co/600x600/071E4A/FFFFFF?text=Owner"
-                    }
-                    src={
-                      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80"
-                    }
-                  />
-                  <div
-                    className={
-                      "absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-transparent p-4"
-                    }
-                  >
-                    <span
-                      className={
-                        "inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-brand-dark text-[10px] font-extrabold uppercase tracking-wider"
-                      }
-                    >
-                      Founder &amp; Owner
-                    </span>
-                    <h3
-                      className={
-                        "font-heading text-xl font-extrabold text-white mt-1"
-                      }
-                    >
-                      Muhammad Haris Kokani
-                    </h3>
-                    <p className={"text-xs text-blue-200"}>
-                      Kokan Help Foundation • Karachi
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Concise Work & Organization Details */}
-            <div className={"lg:col-span-8 space-y-4"}>
-              <div
-                className={"flex flex-wrap items-center justify-between gap-3"}
-              >
-                <div>
-                  <span
-                    className={
-                      "text-xs font-bold uppercase tracking-wider text-amber-300"
-                    }
-                  >
-                    Community Founder &amp; Vision
-                  </span>
-                  <h2
-                    className={
-                      "font-heading text-2xl sm:text-3xl font-extrabold text-white mt-0.5"
-                    }
-                  >
-                    Leadership Behind Kokan Help Foundation &amp; Community Care
-                  </h2>
-                </div>
-                <Link
-                  href={"/about"}
-                  className={
-                    "px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-brand-dark font-extrabold text-xs sm:text-sm transition shrink-0"
-                  }
-                >
-                  KCP Profile &amp; Vision →
-                </Link>
-              </div>
-
-              <p className={"text-sm text-blue-100 leading-relaxed max-w-3xl"}>
-                With hands-on dedication to social welfare since establishing
-                Kokan Help Foundation in 2018, leadership created Kokan
-                Community Pakistan so members belonging to Bahadurabad Kokan,
-                Kokan Sahara, and other local communities can access one
-                transparent Discount Card and ration relief network.
-              </p>
-
-              <div className={"grid sm:grid-cols-3 gap-3 pt-1 text-xs"}>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl px-4 py-3"
-                  }
-                >
-                  <div className={"font-bold text-amber-300"}>Work Focus</div>
-                  <div className={"text-white font-semibold mt-0.5"}>
-                    Discount Cards &amp; Family Relief
-                  </div>
-                </div>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl px-4 py-3"
-                  }
-                >
-                  <div className={"font-bold text-emerald-300"}>Created By</div>
-                  <div className={"text-white font-semibold mt-0.5"}>
-                    Kokan Help Foundation (Est. 2018)
-                  </div>
-                </div>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl px-4 py-3"
-                  }
-                >
-                  <div className={"font-bold text-blue-200"}>Core Priority</div>
-                  <div className={"text-white font-semibold mt-0.5"}>
-                    Education, Hospitals &amp; Ration Aid
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className={
-          "py-20 bg-slate-50 bg-grid-pattern border-t border-slate-200/70"
-        }
-      >
-        <div className={"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className={"text-center max-w-3xl mx-auto mb-14"}>
-            <span
-              className={
-                "px-3.5 py-1.5 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider"
-              }
-            >
-              Get Involved
-            </span>
-            <h2
-              className={
-                "font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3"
-              }
-            >
-              Ways to Contribute Your Time, Skills &amp; Partnerships
-            </h2>
-            <p className={"text-slate-600 mt-3"}>
-              Strong communities grow when professionals, institutions, and
-              neighbors step forward with practical support.
-            </p>
-          </div>
-
-          <div className={"grid md:grid-cols-3 gap-8"}>
-            <div
-              className={
-                "bg-white rounded-3xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col"
-              }
-            >
-              <div
-                className={
-                  "w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-5"
-                }
-              >
-                <i className={"fa-solid fa-chalkboard-user"}></i>
-              </div>
-              <h3
-                className={
-                  "font-heading text-xl font-extrabold text-brand-dark"
-                }
-              >
-                Schools &amp; Education Partners
-              </h3>
-              <p
-                className={
-                  "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                }
-              >
-                Schools, universities, and educators can partner with KCP to
-                extend tuition concessions or teach IT and English skill
-                workshops.
-              </p>
-              <div className={"mt-6 pt-4 border-t border-slate-100"}>
-                <Link
-                  href={"/contact"}
-                  className={
-                    "text-xs font-extrabold text-brand-blue hover:text-brand-navy inline-flex items-center gap-1.5"
-                  }
-                >
-                  <span>Partner With Education Desk</span>
-                  <i className={"fa-solid fa-arrow-right"}></i>
-                </Link>
-              </div>
-            </div>
-
-            <div
-              className={
-                "bg-white rounded-3xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col"
-              }
-            >
-              <div
-                className={
-                  "w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-5"
-                }
-              >
-                <i className={"fa-solid fa-user-doctor"}></i>
-              </div>
-              <h3
-                className={
-                  "font-heading text-xl font-extrabold text-brand-dark"
-                }
-              >
-                Hospital &amp; Medical Partners
-              </h3>
-              <p
-                className={
-                  "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                }
-              >
-                Hospitals, diagnostic centers, and doctors can join our
-                Privilege Card panel or support emergency medical camps.
-              </p>
-              <div className={"mt-6 pt-4 border-t border-slate-100"}>
-                <Link
-                  href={"/contact"}
-                  className={
-                    "text-xs font-extrabold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1.5"
-                  }
-                >
-                  <span>Become a Health Partner</span>
-                  <i className={"fa-solid fa-arrow-right"}></i>
-                </Link>
-              </div>
-            </div>
-
-            <div
-              className={
-                "bg-white rounded-3xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col"
-              }
-            >
-              <div
-                className={
-                  "w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-5"
-                }
-              >
-                <i className={"fa-solid fa-hands-holding-heart"}></i>
-              </div>
-              <h3
-                className={
-                  "font-heading text-xl font-extrabold text-brand-dark"
-                }
-              >
-                Ration &amp; Field Volunteers
-              </h3>
-              <p
-                className={
-                  "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                }
-              >
-                Assist KCP teams with monthly ration packing, confidential
-                family verification visits, ambulance coordination, and relief
-                drives.
-              </p>
-              <div className={"mt-6 pt-4 border-t border-slate-100"}>
-                <Link
-                  href={"/contact"}
-                  className={
-                    "text-xs font-extrabold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1.5"
-                  }
-                >
-                  <span>Sign Up as Volunteer</span>
-                  <i className={"fa-solid fa-arrow-right"}></i>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={"py-20 lg:py-28 bg-white border-t border-slate-100"}>
-        <div className={"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className={"grid lg:grid-cols-12 gap-12 items-center"}>
-            <div className={"lg:col-span-6 relative"}>
-              <div
-                className={
-                  "relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white"
-                }
-              >
-                <FallbackImage
-                  alt={"Community Unity"}
-                  className={"w-full h-[420px] object-cover"}
-                  fallbackSrc={
-                    "https://placehold.co/800x600/0B3B8C/FFFFFF?text=Kokan+Help+Foundation"
-                  }
-                  src={
-                    "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80"
-                  }
+      {/* About KCP Summary */}
+      <section className="py-20 lg:py-24 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 relative">
+              <ScrollReveal>
+              <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                <Image
+                  src={HOME_IMAGES.aboutMain}
+                  alt="Coastal heritage inspired by Manora roots"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </div>
 
-              <div
-                className={
-                  "hidden sm:block absolute -bottom-8 -right-6 w-64 rounded-2xl overflow-hidden shadow-2xl border-4 border-white"
-                }
-              >
-                <FallbackImage
-                  alt={"Student Education Support"}
-                  className={"w-full h-44 object-cover"}
-                  fallbackSrc={
-                    "https://placehold.co/400x300/1D4ED8/FFFFFF?text=Student+Support"
-                  }
-                  src={
-                    "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80"
-                  }
+              <div className="hidden sm:block absolute -bottom-8 -right-6 w-64 h-44 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                <Image
+                  src={HOME_IMAGES.aboutInset}
+                  alt="Pakistani family representing family support card"
+                  fill
+                  sizes="256px"
+                  className="object-cover"
                 />
               </div>
 
-              <div
-                className={
-                  "absolute top-6 -left-4 sm:-left-6 bg-brand-navy text-white p-5 rounded-2xl shadow-xl border border-blue-400/30"
-                }
-              >
-                <div
-                  className={
-                    "font-heading text-3xl font-extrabold text-amber-400"
-                  }
-                >
+              <div className="absolute top-6 -left-4 sm:-left-6 bg-brand-navy text-white p-5 rounded-2xl shadow-xl border border-blue-400/30">
+                <div className="font-heading text-3xl font-extrabold text-amber-400">
                   KCP
                 </div>
-                <div className={"text-xs font-semibold text-blue-100 mt-1"}>
-                  New Initiative
+                <div className="text-xs font-semibold text-blue-100 mt-1">
+                  Started by KHF
                   <br />
-                  For Every Family
+                  Open to All
                 </div>
               </div>
+              </ScrollReveal>
             </div>
 
-            <div className={"lg:col-span-6 space-y-6 lg:pl-6"}>
-              <div
-                className={
-                  "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider"
-                }
-              >
-                <i className={"fa-solid fa-handshake-angle"}></i>
+            <div className="lg:col-span-6 space-y-6 lg:pl-6">
+              <ScrollReveal delay={0.1}>
+              <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider">
+                <i className="fa-solid fa-handshake-angle" />
                 <span>About Kokan Community Pakistan</span>
               </div>
-              <h2
-                className={
-                  "font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight"
-                }
-              >
-                Created by Kokan Help Foundation to Serve Members Across Every
-                Community
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight">
+                From Manora Roots to a Welcoming Platform Across Pakistan
               </h2>
-              <p className={"text-slate-600 leading-relaxed"}>
-                Across Karachi and Pakistan, Kokani families are spread across
-                many local neighborhoods and small community circles—including{" "}
-                <strong>Bahadurabad Kokan</strong>,{" "}
-                <strong>Kokan Sahara</strong>, and others. Because support was
-                scattered, many deserving households struggled to find a single
-                place to apply for education or medical relief.
+              <p className="text-slate-600 leading-relaxed">
+                Our community originated from <strong>Manora</strong> and spread
+                across different areas of Pakistan, where local communities work
+                area-wise to support needy families. Born out of{" "}
+                <strong>Kokan Help Foundation (KHF)</strong>, we launched{" "}
+                <strong>Kokan Community Pakistan (KCP)</strong> to invite other
+                communities to contribute together.
               </p>
-              <p className={"text-slate-600 leading-relaxed"}>
-                To bridge this gap, <strong>Kokan Help Foundation</strong>{" "}
-                created <strong>Kokan Community Pakistan</strong>—a dedicated
-                new community where members from any community can apply for our{" "}
-                <strong>Privilege Discount Card</strong> and receive ration,
-                food, healthcare, and emergency assistance with dignity.
+              <p className="text-slate-600 leading-relaxed">
+                Right now, <strong>Kokan Community Landhi</strong> has joined
+                our mission alongside KHF. Whenever another community joins KCP,
+                we create its profile and recognize its role as we expand our
+                services for families.
               </p>
-              <div className={"grid sm:grid-cols-2 gap-4 pt-2"}>
-                <div
-                  className={
-                    "p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3.5"
-                  }
-                >
+
+              <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                {CORE_VALUES.map((item) => (
                   <div
-                    className={
-                      "w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center shrink-0"
-                    }
+                    key={item.id}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3.5"
                   >
-                    <i className={"fa-solid fa-users-viewfinder"}></i>
+                    <div
+                      className={`w-10 h-10 rounded-xl ${item.iconClass} flex items-center justify-center shrink-0`}
+                    >
+                      <i className={`fa-solid ${item.icon}`} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-brand-dark text-sm">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-slate-500 mt-1">{item.text}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className={"font-bold text-brand-dark text-sm"}>
-                      Open to Every Community
-                    </h4>
-                    <p className={"text-xs text-slate-500 mt-1"}>
-                      Families from any local group are welcome to register and
-                      apply for support.
-                    </p>
-                  </div>
-                </div>
-                <div
-                  className={
-                    "p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3.5"
-                  }
-                >
-                  <div
-                    className={
-                      "w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"
-                    }
-                  >
-                    <i className={"fa-solid fa-id-card"}></i>
-                  </div>
-                  <div>
-                    <h4 className={"font-bold text-brand-dark text-sm"}>
-                      KCP Discount Card Access
-                    </h4>
-                    <p className={"text-xs text-slate-500 mt-1"}>
-                      One Privilege Card unlocks concessions at schools,
-                      universities, and hospitals.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
-              <div className={"pt-3 flex flex-wrap gap-4"}>
+
+              <div className="pt-3 flex flex-wrap gap-4">
                 <Link
-                  href={"/about"}
-                  className={
-                    "px-6 py-3.5 rounded-xl bg-brand-dark hover:bg-brand-blue text-white font-bold text-sm transition"
-                  }
+                  href="/about"
+                  className="px-6 py-3.5 rounded-xl bg-brand-dark hover:bg-brand-blue text-white font-bold text-sm transition"
                 >
                   Read More About KCP
                 </Link>
                 <Link
-                  href={"/privilege-card"}
-                  className={
-                    "px-6 py-3.5 rounded-xl border border-slate-300 hover:border-brand-blue text-brand-dark font-bold text-sm transition"
-                  }
+                  href="/privilege-card"
+                  className="px-6 py-3.5 rounded-xl border border-slate-300 hover:border-brand-blue text-brand-dark font-bold text-sm transition"
                 >
                   Apply for Discount Card
                 </Link>
               </div>
+              </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        className={
-          "py-20 bg-slate-50 bg-grid-pattern border-y border-slate-200/70"
-        }
-      >
-        <div className={"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className={"text-center max-w-3xl mx-auto mb-14"}>
-            <span
-              className={
-                "px-3.5 py-1.5 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider"
-              }
-            >
-              What Kokan Help Foundation Offers
-            </span>
-            <h2
-              className={
-                "font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3"
-              }
-            >
-              Comprehensive Welfare &amp; Discount Card Programs
-            </h2>
-            <p className={"text-slate-600 mt-3"}>
-              Delivered by Kokan Help Foundation to uplift needy families,
-              students, and patients across our entire community network.
-            </p>
-          </div>
-          <div className={"grid md:grid-cols-2 lg:grid-cols-3 gap-8"}>
-            <div
-              className={
-                "bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 group flex flex-col"
-              }
-            >
-              <div className={"relative h-52 overflow-hidden"}>
-                <FallbackImage
-                  alt={"School & University Fee Concessions"}
-                  className={
-                    "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  }
-                  fallbackSrc={
-                    "https://placehold.co/600x400/0B3B8C/FFFFFF?text=Education+Concessions"
-                  }
-                  src={
-                    "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
-                  }
-                />
-                <div
-                  className={
-                    "absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold"
-                  }
-                >
-                  KCP Education Support
+      {/* President & Initiative Vision */}
+      {/*  <section className="relative py-10 lg:py-12 bg-gradient-to-br from-brand-navy via-brand-blue to-brand-dark text-white overflow-hidden">
+      
+        <div className="absolute inset-0 opacity-[0.07] bg-grid-pattern pointer-events-none" />
+        <div className="absolute -top-32 -right-24 w-80 h-80 rounded-full border border-white/10 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+         
+            <div className="lg:col-span-4">
+              <div className="relative max-w-sm mx-auto lg:max-w-none">
+                <div className="absolute -inset-2 rounded-[2rem] bg-amber-400/15 blur-xl" />
+
+                <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-[1.75rem] p-2.5 shadow-2xl">
+                 
+                  <div className="relative h-[300px] sm:h-[320px] lg:h-[330px] w-full rounded-[1.35rem] overflow-hidden border border-amber-400/40 bg-brand-dark">
+                    {PRESIDENT_INFO.photo ? (
+                      <Image
+                        src={PRESIDENT_INFO.photo}
+                        alt={PRESIDENT_INFO.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover object-top"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand-blue to-brand-dark">
+                        <div className="w-24 h-24 rounded-2xl bg-amber-400 text-brand-dark font-heading font-extrabold text-4xl flex items-center justify-center shadow-2xl">
+                          {PRESIDENT_INFO.initials}
+                        </div>
+                      </div>
+                    )}
+
+                 
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/15 to-transparent" />
+
+                    <div className="absolute bottom-0 left-0 w-full p-4 sm:p-5 z-10">
+                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400 text-brand-dark text-[10px] font-extrabold uppercase tracking-widest shadow-lg">
+                        <i className="fa-solid fa-award" />
+                        {PRESIDENT_INFO.badge}
+                      </span>
+
+                      <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-white mt-3 leading-tight">
+                        {PRESIDENT_INFO.name}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-blue-200 mt-1.5 font-semibold">
+                        {PRESIDENT_INFO.subtitle}
+                      </p>
+
+                      <div className="w-10 h-1 rounded-full bg-amber-400 mt-3" />
+                    </div>
+
+                  
+                    <div className="absolute top-3 right-3 w-10 h-10 rounded-xl border border-white/30 bg-white/10 backdrop-blur-md flex items-center justify-center">
+                      <i className="fa-solid fa-crown text-amber-300" />
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className={"p-7 flex-1 flex flex-col"}>
-                <div
-                  className={
-                    "w-12 h-12 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center text-xl -mt-12 relative z-10 border-4 border-white shadow"
-                  }
-                >
-                  <i className={"fa-solid fa-graduation-cap"}></i>
-                </div>
-                <h3
-                  className={
-                    "font-heading text-xl font-extrabold text-brand-dark mt-4"
-                  }
-                >
-                  School &amp; University Fee Concessions
-                </h3>
-                <p
-                  className={
-                    "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                  }
-                >
-                  Privilege Card holders receive verified tuition fee
-                  concessions at partner schools, colleges, and universities,
-                  helping deserving students continue their studies without
-                  interruption.
-                </p>
-                <div
-                  className={
-                    "mt-5 pt-4 border-t border-slate-100 flex items-center justify-between"
-                  }
-                >
-                  <span className={"text-xs font-bold text-brand-blue"}>
-                    Schools &amp; Universities Panel
+            </div>
+
+          
+            <div className="lg:col-span-8 space-y-4">
+            
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div className="flex-1">
+                  <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-3">
+                    <span className="w-2 h-2 bg-amber-400 rounded-full" />
+                    Leadership &amp; Initiative Vision
                   </span>
-                  <Link
-                    href={"/privilege-card"}
-                    className={
-                      "text-xs font-extrabold text-brand-dark hover:text-brand-blue flex items-center gap-1"
-                    }
-                  >
-                    Apply Now <i className={"fa-solid fa-arrow-right"}></i>
-                  </Link>
-                </div>
-              </div>
-            </div>
 
-            <div
-              className={
-                "bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 group flex flex-col"
-              }
-            >
-              <div className={"relative h-52 overflow-hidden"}>
-                <FallbackImage
-                  alt={"Hospital & Diagnostic Discounts"}
-                  className={
-                    "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  }
-                  fallbackSrc={
-                    "https://placehold.co/600x400/059669/FFFFFF?text=Hospital+Discounts"
-                  }
-                  src={
-                    "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80"
-                  }
-                />
-                <div
-                  className={
-                    "absolute top-4 left-4 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold"
-                  }
-                >
-                  KCP Healthcare Desk
+                  <h2 className="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight">
+                    Uniting Communities
+                    <span className="block text-amber-300 mt-1">
+                      Starting With One Family Support Card
+                    </span>
+                  </h2>
                 </div>
-              </div>
-              <div className={"p-7 flex-1 flex flex-col"}>
-                <div
-                  className={
-                    "w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl -mt-12 relative z-10 border-4 border-white shadow"
-                  }
-                >
-                  <i className={"fa-solid fa-hospital"}></i>
-                </div>
-                <h3
-                  className={
-                    "font-heading text-xl font-extrabold text-brand-dark mt-4"
-                  }
-                >
-                  Hospital &amp; Diagnostic Discounts
-                </h3>
-                <p
-                  className={
-                    "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                  }
-                >
-                  Discounts on OPD consultations, laboratory tests, maternity
-                  care, surgeries, and emergency medical supplies through our
-                  partner hospitals and medical clinics.
-                </p>
-                <div
-                  className={
-                    "mt-5 pt-4 border-t border-slate-100 flex items-center justify-between"
-                  }
-                >
-                  <span className={"text-xs font-bold text-emerald-700"}>
-                    Partner Hospitals &amp; Labs
-                  </span>
-                  <Link
-                    href={"/privilege-card"}
-                    className={
-                      "text-xs font-extrabold text-brand-dark hover:text-emerald-700 flex items-center gap-1"
-                    }
-                  >
-                    Get Card <i className={"fa-solid fa-arrow-right"}></i>
-                  </Link>
-                </div>
-              </div>
-            </div>
 
-            <div
-              className={
-                "bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 group flex flex-col"
-              }
-            >
-              <div className={"relative h-52 overflow-hidden"}>
-                <FallbackImage
-                  alt={"Monthly Ration & Food Drives"}
-                  className={
-                    "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  }
-                  fallbackSrc={
-                    "https://placehold.co/600x400/D97706/FFFFFF?text=Ration+Distribution"
-                  }
-                  src={
-                    "https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?auto=format&fit=crop&w=800&q=80"
-                  }
-                />
-                <div
-                  className={
-                    "absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold"
-                  }
+                <Link
+                  href="/about"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-brand-dark font-extrabold text-xs shadow-lg transition-all duration-300 hover:-translate-y-1 shrink-0"
                 >
-                  Kokan Help Foundation
+                  Read Our Story
+                  <i className="fa-solid fa-arrow-right text-xs" />
+                </Link>
+              </div>
+
+            
+              <div className="flex items-center gap-2">
+                <div className="w-10 h-1 rounded-full bg-amber-400" />
+                <div className="w-2 h-1 rounded-full bg-white/40" />
+                <div className="w-2 h-1 rounded-full bg-white/20" />
+              </div>
+
+           
+              <div className="bg-white/[0.06] backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-amber-400/15 border border-amber-400/20 flex items-center justify-center shrink-0">
+                    <i className="fa-solid fa-lightbulb text-amber-300 text-sm" />
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                    {PRESIDENT_INFO.description}
+                  </p>
                 </div>
               </div>
-              <div className={"p-7 flex-1 flex flex-col"}>
-                <div
-                  className={
-                    "w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl -mt-12 relative z-10 border-4 border-white shadow"
-                  }
-                >
-                  <i className={"fa-solid fa-box-open"}></i>
+
+              {/* Leadership Highlights 
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <i className="fa-solid fa-star text-amber-300 text-[10px]" />
+                  <h3 className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-blue-200">
+                    Our Leadership Priorities
+                  </h3>
                 </div>
-                <h3
-                  className={
-                    "font-heading text-xl font-extrabold text-brand-dark mt-4"
-                  }
-                >
-                  Monthly Ration &amp; Food Security
-                </h3>
-                <p
-                  className={
-                    "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                  }
-                >
-                  Confidential delivery of complete monthly grocery ration bags
-                  and essential household items to needy families, widows, and
-                  daily-wage earners.
-                </p>
-                <div
-                  className={
-                    "mt-5 pt-4 border-t border-slate-100 flex items-center justify-between"
-                  }
-                >
-                  <span className={"text-xs font-bold text-amber-700"}>
-                    1,200+ Families Monthly
-                  </span>
-                  <Link
-                    href={"/welfare"}
-                    className={
-                      "text-xs font-extrabold text-brand-dark hover:text-amber-700 flex items-center gap-1"
-                    }
-                  >
-                    Learn More <i className={"fa-solid fa-arrow-right"}></i>
-                  </Link>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {PRESIDENT_INFO.highlights.map((item, index) => (
+                    <div
+                      key={item.label}
+                      className="group relative bg-white/[0.08] hover:bg-white/[0.14] backdrop-blur-md border border-white/15 hover:border-amber-300/40 rounded-xl p-3.5 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-[9px] font-extrabold text-blue-200 uppercase tracking-widest">
+                          Priority 0{index + 1}
+                        </span>
+
+                        <i className="fa-solid fa-arrow-up-right-from-square text-[9px] text-amber-300 opacity-60 group-hover:opacity-100 transition-opacity" />
+                      </div>
+
+                      <div
+                        className={`text-xs font-extrabold ${item.labelClass}`}
+                      >
+                        {item.label}
+                      </div>
+
+                      <div className="text-white font-semibold text-xs mt-1 leading-relaxed">
+                        {item.value}
+                      </div>
+
+                      <div className="w-7 h-0.5 bg-amber-400/70 rounded-full mt-3 group-hover:w-12 transition-all duration-300" />
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </div>
-
-            <div
-              className={
-                "bg-white rounded-3xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col"
-              }
-            >
-              <div
-                className={
-                  "w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-5"
-                }
-              >
-                <i className={"fa-solid fa-truck-medical"}></i>
-              </div>
-              <h3
-                className={
-                  "font-heading text-xl font-extrabold text-brand-dark"
-                }
-              >
-                Ambulance &amp; Emergency Medical Aid
-              </h3>
-              <p
-                className={
-                  "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                }
-              >
-                Timely ambulance transport for patients in urgent need alongside
-                emergency medical supplies and hospital coordination across
-                Karachi.
-              </p>
-              <div
-                className={
-                  "mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500"
-                }
-              >
-                <span>KCP Emergency Response</span>
-                <span className={"text-rose-600"}>24/7 Helpline Active</span>
-              </div>
-            </div>
-
-            <div
-              className={
-                "bg-white rounded-3xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col"
-              }
-            >
-              <div
-                className={
-                  "w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl mb-5"
-                }
-              >
-                <i className={"fa-solid fa-laptop-code"}></i>
-              </div>
-              <h3
-                className={
-                  "font-heading text-xl font-extrabold text-brand-dark"
-                }
-              >
-                IT &amp; English Language Institute
-              </h3>
-              <p
-                className={
-                  "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                }
-              >
-                Empowering community youth with practical training in Graphic
-                Design, computing, CPISM, and English communication for
-                sustainable careers.
-              </p>
-              <div
-                className={
-                  "mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500"
-                }
-              >
-                <span>KCP Skill Development</span>
-                <span className={"text-indigo-700"}>Youth Training Wing</span>
-              </div>
-            </div>
-
-            <div
-              className={
-                "bg-white rounded-3xl p-7 shadow-card hover:shadow-card-hover transition-all duration-300 border border-slate-100 flex flex-col"
-              }
-            >
-              <div
-                className={
-                  "w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center text-2xl mb-5"
-                }
-              >
-                <i className={"fa-solid fa-hand-holding-medical"}></i>
-              </div>
-              <h3
-                className={
-                  "font-heading text-xl font-extrabold text-brand-dark"
-                }
-              >
-                Financial Relief &amp; Burial Services
-              </h3>
-              <p
-                className={
-                  "text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"
-                }
-              >
-                Direct emergency financial assistance for sudden hardships,
-                senior citizen support, and respectful Kafan &amp; Dafan burial
-                services for grieving families.
-              </p>
-              <div
-                className={
-                  "mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500"
-                }
-              >
-                <span>KCP Humanitarian Desk</span>
-                <span className={"text-brand-blue"}>Dignified Care</span>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
-      <section
-        className={
-          "py-20 lg:py-28 bg-brand-navy text-white relative overflow-hidden"
-        }
-      >
-        <div className={"absolute inset-0 opacity-10 bg-grid-pattern"}></div>
-        <div className={"relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className={"grid lg:grid-cols-12 gap-12 items-center"}>
-            <div className={"lg:col-span-7 space-y-6"}>
-              <span
-                className={
-                  "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider"
-                }
-              >
-                <i className={"fa-solid fa-star"}></i>
-                <span>Flagship KCP Community Benefit</span>
+        {/* Bottom accent 
+        <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-70" />
+      </section> */}
+
+      {/* Flagship Discount Card Showcase */}
+      <section className="py-20 lg:py-24 bg-brand-navy text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-grid-pattern" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <ScrollReveal>
+              <div className="space-y-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider">
+                <i className="fa-solid fa-star" />
+                <span>Flagship KCP Initiative</span>
               </span>
-              <h2
-                className={
-                  "font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight"
-                }
-              >
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
                 Kokan Community Pakistan{" "}
-                <span className={"text-amber-400"}>
-                  Privilege Discount Card
+                <span className="text-amber-400">
+                  Family Support Discount Card
                 </span>
               </h2>
-              <p
-                className={"text-blue-100 text-base sm:text-lg leading-relaxed"}
-              >
-                Created by <strong>Kokan Help Foundation</strong> for members of
-                every community. Whether you belong to{" "}
-                <strong>Kokan Help Foundation</strong>,{" "}
-                <strong>Bahadurabad Kokan</strong>,{" "}
-                <strong>Kokan Sahara</strong>, or another local circle, simply
-                submit the application form to receive your verified discount
-                card for schools, universities, and hospitals.
+              <p className="text-blue-100 text-base sm:text-lg leading-relaxed">
+                Designed as a <strong>Family Support Card</strong>: if any one
+                member in a family holds the card, any member of that family can
+                use it to receive discounts. Apply online once and stay updated
+                as new partners join our network.
               </p>
 
-              <div className={"grid sm:grid-cols-2 gap-4 pt-2"}>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl p-4"
-                  }
-                >
+              <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                {CARD_BENEFIT_TILES.map((tile) => (
                   <div
-                    className={"flex items-center gap-3 font-bold text-white"}
+                    key={tile.title}
+                    className="bg-white/10 border border-white/15 rounded-2xl p-4"
                   >
-                    <i
-                      className={
-                        "fa-solid fa-building-columns text-amber-400 text-lg"
-                      }
-                    ></i>
-                    <span>Schools &amp; Universities</span>
+                    <div className="flex items-center gap-3 font-bold text-white">
+                      <i
+                        className={`fa-solid ${tile.icon} ${tile.iconClass} text-lg`}
+                      />
+                      <span>{tile.title}</span>
+                    </div>
+                    <p className="text-xs text-blue-200 mt-1.5">{tile.text}</p>
                   </div>
-                  <p className={"text-xs text-blue-200 mt-1.5"}>
-                    25% to 75% tuition fee concessions at partner schools,
-                    colleges, and universities.
-                  </p>
+                ))}
+              </div>
+
+              <div className="bg-slate-900/70 border border-white/15 rounded-2xl p-5 space-y-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-blue-300">
+                  How Card Application Works:
                 </div>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl p-4"
-                  }
-                >
-                  <div
-                    className={"flex items-center gap-3 font-bold text-white"}
-                  >
-                    <i
-                      className={
-                        "fa-solid fa-stethoscope text-emerald-400 text-lg"
-                      }
-                    ></i>
-                    <span>Hospitals &amp; Diagnostics</span>
-                  </div>
-                  <p className={"text-xs text-blue-200 mt-1.5"}>
-                    Up to 50% off on OPD consultations, lab tests, X-ray,
-                    ultrasound &amp; surgeries.
-                  </p>
-                </div>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl p-4"
-                  }
-                >
-                  <div
-                    className={"flex items-center gap-3 font-bold text-white"}
-                  >
-                    <i
-                      className={
-                        "fa-solid fa-hand-holding-droplet text-rose-400 text-lg"
-                      }
-                    ></i>
-                    <span>Blood Banks &amp; Pharmacies</span>
-                  </div>
-                  <p className={"text-xs text-blue-200 mt-1.5"}>
-                    Priority blood arrangement support &amp; verified pharmacy
-                    medicine discounts.
-                  </p>
-                </div>
-                <div
-                  className={
-                    "bg-white/10 border border-white/15 rounded-2xl p-4"
-                  }
-                >
-                  <div
-                    className={"flex items-center gap-3 font-bold text-white"}
-                  >
-                    <i
-                      className={
-                        "fa-solid fa-basket-shopping text-blue-300 text-lg"
-                      }
-                    ></i>
-                    <span>Ration &amp; Essential Aid</span>
-                  </div>
-                  <p className={"text-xs text-blue-200 mt-1.5"}>
-                    Monthly staple ration packs and urgent relief for verified
-                    needy families.
-                  </p>
+                <div className="grid sm:grid-cols-3 gap-4 text-xs">
+                  {CARD_STEPS.map((item) => (
+                    <div key={item.step} className="flex items-start gap-2.5">
+                      <span
+                        className={`w-6 h-6 rounded-full ${item.color} font-bold flex items-center justify-center shrink-0`}
+                      >
+                        {item.step}
+                      </span>
+                      <div>
+                        <strong className="text-white block">
+                          {item.title}
+                        </strong>
+                        <span className="text-slate-300">{item.text}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div
-                className={
-                  "bg-slate-900/70 border border-white/15 rounded-2xl p-5 space-y-4"
-                }
-              >
-                <div
-                  className={
-                    "text-xs font-bold uppercase tracking-wider text-blue-300"
-                  }
-                >
-                  How Card Application Works:
-                </div>
-                <div className={"grid sm:grid-cols-3 gap-4 text-xs"}>
-                  <div className={"flex items-start gap-2.5"}>
-                    <span
-                      className={
-                        "w-6 h-6 rounded-full bg-brand-royal text-white font-bold flex items-center justify-center shrink-0"
-                      }
-                    >
-                      1
-                    </span>
-                    <div>
-                      <strong className={"text-white block"}>
-                        Submit Online Form
-                      </strong>
-                      <span className={"text-slate-300"}>
-                        Fill in your details &amp; upload your photo.
-                      </span>
-                    </div>
-                  </div>
-                  <div className={"flex items-start gap-2.5"}>
-                    <span
-                      className={
-                        "w-6 h-6 rounded-full bg-amber-500 text-brand-dark font-bold flex items-center justify-center shrink-0"
-                      }
-                    >
-                      2
-                    </span>
-                    <div>
-                      <strong className={"text-white block"}>
-                        KCP Admin Verification
-                      </strong>
-                      <span className={"text-slate-300"}>
-                        Our admins review &amp; verify your request.
-                      </span>
-                    </div>
-                  </div>
-                  <div className={"flex items-start gap-2.5"}>
-                    <span
-                      className={
-                        "w-6 h-6 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0"
-                      }
-                    >
-                      3
-                    </span>
-                    <div>
-                      <strong className={"text-white block"}>
-                        Card Ready &amp; Active
-                      </strong>
-                      <span className={"text-slate-300"}>
-                        Receive your official card &amp; use discounts.
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className={"pt-2 flex flex-wrap gap-4"}>
+              <div className="pt-2 flex flex-wrap gap-4">
                 <Link
-                  href={"/privilege-card"}
-                  className={
-                    "px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-brand-dark font-extrabold text-base shadow-xl transition flex items-center gap-2.5"
-                  }
+                  href="/privilege-card"
+                  className="px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-brand-dark font-extrabold text-base shadow-xl transition flex items-center gap-2.5"
                 >
-                  <i className={"fa-solid fa-file-signature"}></i>
+                  <i className="fa-solid fa-file-signature" />
                   <span>Apply for Discount Card</span>
                 </Link>
                 <Link
-                  href={"/welfare"}
-                  className={
-                    "px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition"
-                  }
+                  href="/welfare"
+                  className="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition"
                 >
-                  Explore Welfare Programs
+                  View Card Services
                 </Link>
               </div>
+              </div>
+              </ScrollReveal>
             </div>
 
-            <div className={"lg:col-span-5"}>
-              <div className={"relative mx-auto max-w-md"}>
-                <div
-                  className={
-                    "absolute -inset-4 bg-gradient-to-r from-blue-500 to-amber-500 rounded-3xl blur-2xl opacity-30"
-                  }
-                ></div>
-
-                {/*  <div
-                  className={
-                    "relative privilege-card-bg rounded-3xl p-7 border border-white/25 shadow-privilege space-y-6"
-                  }
-                >
-                  <div className={"flex items-center justify-between"}>
-                    <div className={"flex items-center gap-2.5"}>
-                      <div
-                        className={
-                          "w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-amber-400"
-                        }
-                      >
-                        <i
-                          className={"fa-solid fa-hands-holding-circle text-xl"}
-                        ></i>
-                      </div>
-                      <div>
-                        <div
-                          className={
-                            "text-xs font-bold tracking-wider uppercase text-blue-200"
-                          }
-                        >
-                          Kokan Community Pakistan
-                        </div>
-                        <div className={"text-[11px] text-slate-300"}>
-                          By Kokan Help Foundation
-                        </div>
-                      </div>
-                    </div>
-                    <span
-                      className={
-                        "px-3 py-1 rounded-full bg-amber-400 text-brand-dark text-[11px] font-extrabold"
-                      }
-                    >
-                      PRIVILEGE CARD
-                    </span>
-                  </div>
-
-                  <div className={"flex items-center justify-between py-2"}>
-                    <div
-                      className={
-                        "w-12 h-9 rounded-lg bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border border-amber-200/60 flex items-center justify-center"
-                      }
-                    >
-                      <div
-                        className={
-                          "w-8 h-5 border border-amber-900/40 rounded-sm"
-                        }
-                      ></div>
-                    </div>
-                    <div className={"text-right"}>
-                      <div className={"text-[10px] uppercase text-blue-300"}>
-                        Community Eligibility
-                      </div>
-                      <div className={"text-xs font-bold text-white"}>
-                        Open to All Kokani Communities
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <div
-                      className={
-                        "font-mono text-xl sm:text-2xl tracking-widest text-white font-bold"
-                      }
-                    >
-                      KCP • 8810 • 2026 • 0194
-                    </div>
-                  </div>
-                  <div
-                    className={
-                      "flex items-end justify-between pt-2 border-t border-white/15"
-                    }
-                  >
-                    <div>
-                      <div className={"text-[10px] uppercase text-blue-300"}>
-                        Card Holder
-                      </div>
-                      <div
-                        className={
-                          "font-heading font-bold text-base text-white"
-                        }
-                      >
-                        MUHAMMAD TARIQ KOKANI
-                      </div>
-                      <div className={"text-[11px] text-emerald-300 mt-0.5"}>
-                        ● Verified Member • Schools, Universities &amp;
-                        Hospitals
-                      </div>
-                    </div>
-                    <div
-                      className={
-                        "bg-white p-2 rounded-xl text-brand-dark shadow"
-                      }
-                    >
-                      <i className={"fa-solid fa-qrcode text-3xl"}></i>
-                    </div>
-                  </div>
-                </div> */}
+            <div className="lg:col-span-5">
+              <ScrollReveal delay={0.12}>
+              <div className="relative mx-auto max-w-md">
+                <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-amber-500 rounded-3xl blur-2xl opacity-30" />
                 <div className="relative overflow-hidden rounded-3xl border border-white/25 shadow-privilege w-full">
                   <style>{`
-    @keyframes cardBackFade {
-      0%, 45% { opacity: 0; }
-      50%, 95% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    .card-back-fade {
-      animation: cardBackFade 6s ease-in-out infinite;
-    }
-    .card-fade-wrapper:hover .card-back-fade {
-      animation-play-state: paused;
-    }
-  `}</style>
-
+                    .card-fade-wrapper:hover .card-back-fade {
+                      animation-play-state: paused;
+                    }
+                  `}</style>
                   <div className="card-fade-wrapper relative">
                     <img
                       src="/card_front.png"
@@ -1439,384 +787,372 @@ export default function Page() {
                     <img
                       src="/card_back.png"
                       alt="Kokan Community Pakistan Discount Card - Back"
-                      className="card-back-fade absolute inset-0 w-full h-full object-contain"
+                      className="card-back-fade absolute inset-0 w-full h-auto object-contain block"
                     />
                   </div>
                 </div>
 
-                <div
-                  className={
-                    "mt-6 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center"
-                  }
-                >
-                  <div className={"text-xs text-blue-200 font-semibold mb-2"}>
-                    Discounts Accepted At Partner Institutes Including:
+                <div className="mt-6 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
+                  <div className="text-xs text-blue-200 font-semibold mb-2">
+                    Current &amp; Upcoming Discount Card Categories:
                   </div>
-                  <div
-                    className={
-                      "flex flex-wrap justify-center gap-2 text-[11px] font-bold text-white"
-                    }
-                  >
-                    <span className={"px-2.5 py-1 rounded-md bg-white/10"}>
-                      Partner Schools
-                    </span>
-                    <span className={"px-2.5 py-1 rounded-md bg-white/10"}>
-                      Partner Universities
-                    </span>
-                    <span className={"px-2.5 py-1 rounded-md bg-white/10"}>
-                      Hospitals &amp; Clinics
-                    </span>
-                    <span className={"px-2.5 py-1 rounded-md bg-white/10"}>
-                      Diagnostic Labs
-                    </span>
+                  <div className="flex flex-wrap justify-center gap-2 text-[11px] font-bold text-white">
+                    {PARTNER_PILLS.map((pill) => (
+                      <span
+                        key={pill}
+                        className="px-2.5 py-1 rounded-md bg-white/10"
+                      >
+                        {pill}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Current & Upcoming Services */}
+      <section className="relative py-16 lg:py-20 bg-slate-100 border-y border-slate-200/70 overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-indigo-100/40 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Section heading */}
+          <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+            <div className="max-w-4xl">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-brand-blue text-[10px] sm:text-xs font-extrabold uppercase tracking-widest">
+                <i className="fa-solid fa-hand-holding-heart" />
+                Our Services & Partnerships
+              </span>
+
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark mt-4 leading-tight">
+                More Benefits for You
+                <span className="block text-brand-blue mt-1">
+                  After Creating Your Family Card
+                </span>
+              </h2>
+
+              <p className="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed max-w-2xl">
+                Al-Kawthar University is our first signed partner, with schools,
+                diagnostic laboratories, and medical stores actively in
+                progress. Explore the services available and partnerships we are
+                developing for our community.
+              </p>
+            </div>
+
+            <Link
+              href="/welfare"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-navy hover:bg-brand-blue text-white text-xs font-extrabold shadow-lg transition-all duration-300 hover:-translate-y-1 shrink-0"
+            >
+              Explore All Services
+              <i className="fa-solid fa-arrow-right" />
+            </Link>
+          </div>
+          </ScrollReveal>
+
+          {/* Service Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICE_CARDS.map((card, index) => (
+              <ScrollReveal key={card.id} delay={index * 0.08} className="h-full">
+              <div
+                className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full"
+              >
+                {/* Image area */}
+                <div className="relative h-56 sm:h-60 overflow-hidden bg-brand-navy">
+                  <Image
+                    src={card.image}
+                    alt={card.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+
+                  {/* Image overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/10 to-transparent" />
+
+                  {/* Category badge */}
+                  <div
+                    className={`absolute top-4 left-4 px-3.5 py-2 rounded-full ${card.badgeBgClass} text-white text-[10px] sm:text-xs font-extrabold shadow-lg`}
+                  >
+                    {card.badge}
+                  </div>
+
+                  {/* Icon */}
+                  <div
+                    className={`absolute bottom-4 left-5 w-12 h-12 rounded-xl ${card.iconWrapClass} flex items-center justify-center text-xl border-2 border-white shadow-lg`}
+                  >
+                    <i className={`fa-solid ${card.icon}`} />
+                  </div>
+
+                  {/* Image corner decoration */}
+                  <div className="absolute bottom-5 right-5 text-white/80 text-xs font-bold uppercase tracking-widest">
+                    KCP Benefits
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="font-heading text-lg sm:text-xl font-extrabold text-brand-dark leading-snug">
+                    {card.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 mt-3 leading-relaxed flex-1">
+                    {card.description}
+                  </p>
+
+                  {/* Footer */}
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex items-center gap-2 text-[10px] sm:text-xs font-extrabold ${card.footerClass}`}
+                    >
+                      <span className="w-2 h-2 rounded-full bg-current" />
+                      {card.footerText}
+                    </span>
+
+                    <Link
+                      href={card.href}
+                      className="inline-flex items-center gap-2 text-xs font-extrabold text-brand-blue hover:text-brand-dark transition-colors"
+                    >
+                      {card.ctaLabel}
+                      <i className="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Bottom information strip */}
+          <ScrollReveal delay={0.1}>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center bg-white border border-slate-200 rounded-2xl px-5 py-4 shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-circle-info" />
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <span className="font-extrabold text-brand-dark">
+                Our network is growing.
+              </span>{" "}
+              More service providers and community partnerships are being
+              developed to expand benefits for KCP members.
+            </p>
+          </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Get Involved */}
+      <section className="relative py-24 bg-slate-50 bg-grid-pattern border-t border-slate-200/70 overflow-hidden">
+        {/* Decorative background elements */}
+        <div className="absolute top-0 left-0 w-72 h-72 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Section Header */}
+          <ScrollReveal>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-brand-blue text-xs font-extrabold uppercase tracking-widest">
+              <i className="fa-solid fa-handshake-angle" />
+              Get Involved
+            </span>
+
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark mt-5 leading-tight">
+              Be Part of Something
+              <span className="text-brand-blue"> Bigger</span>
+            </h2>
+
+            <p className="text-slate-600 mt-5 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+              Together, we can strengthen our community, create meaningful
+              connections, and build opportunities for everyone.
+            </p>
+
+            <div className="w-16 h-1 bg-brand-blue rounded-full mx-auto mt-7" />
+          </div>
+          </ScrollReveal>
+
+          {/* Involvement Cards */}
+          <div className="grid md:grid-cols-3 gap-7 lg:gap-8">
+            {INVOLVEMENT_WAYS.map((item, index) => (
+              <ScrollReveal key={item.id} delay={index * 0.08} className="h-full">
+              <div
+                className="group relative bg-white rounded-3xl p-8 border border-slate-200/80 shadow-card hover:shadow-card-hover hover:-translate-y-2 transition-all duration-500 flex flex-col overflow-hidden h-full"
+              >
+                {/* Top accent */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue to-blue-300 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+
+                {/* Background decoration */}
+                <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-blue-50 group-hover:bg-blue-100/70 transition-colors duration-500" />
+
+                {/* Card content */}
+                <div className="relative z-10 flex flex-col flex-1">
+                  <div className="flex items-center justify-between mb-7">
+                    <div
+                      className={`w-16 h-16 rounded-2xl ${item.iconBgClass} flex items-center justify-center text-2xl group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}
+                    >
+                      <i className={`fa-solid ${item.icon}`} />
+                    </div>
+
+                    <span className="text-4xl font-heading font-extrabold  text-black transition-colors duration-300">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading text-xl lg:text-2xl font-extrabold text-brand-dark group-hover:text-brand-blue transition-colors duration-300">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm text-slate-600 mt-3 leading-7 flex-1">
+                    {item.description}
+                  </p>
+
+                  {/* CTA */}
+                  <div className="mt-8 pt-6 border-t border-slate-100">
+                    <Link
+                      href={item.href}
+                      className={`inline-flex items-center gap-3 text-sm font-extrabold ${item.linkClass} group/link`}
+                    >
+                      <span>{item.ctaLabel}</span>
+                      <span className="w-8 h-8 rounded-full bg-blue-50 text-brand-blue flex items-center justify-center group-hover/link:bg-brand-blue group-hover/link:text-white group-hover/link:translate-x-1 transition-all duration-300">
+                        <i className="fa-solid fa-arrow-right text-xs" />
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Bottom message */}
+          <div className="mt-14 text-center">
+            <p className="text-sm text-slate-500">
+              <i className="fa-solid fa-heart text-brand-blue mr-2" />
+              Stronger together. Building a connected Kokan community.
+            </p>
           </div>
         </div>
       </section>
 
       <ProjectsShowcase />
 
-      <section className={"py-20 bg-slate-50 border-t border-slate-200/70"}>
-        <div className={"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div
-            className={
-              "flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
-            }
-          >
+      {/* Leadership & Participating Community Admins Preview */}
+      <section className="py-20 bg-slate-50 border-t border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span
-                className={
-                  "px-3.5 py-1.5 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider"
-                }
-              >
-                Core Leadership &amp; Admins
+              <span className="px-3.5 py-1.5 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider">
+                Leadership &amp; Participating Admins
               </span>
-              <h2
-                className={
-                  "font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3"
-                }
-              >
-                Close Members &amp; Community Admins
+              <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3">
+                People Behind KCP &amp; Kokan Community Landhi
               </h2>
-              <p className={"text-slate-600 mt-2"}>
-                Meet the core administrators working alongside our founder to
-                verify Discount Card applications and coordinate family relief.
+              <p className="text-slate-600 mt-2">
+                With appreciation to our president and the representatives of
+                Kokan Community Landhi supporting this platform.
               </p>
             </div>
             <Link
-              href={"/contact"}
-              className={
-                "px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-navy text-white font-bold text-sm transition self-start md:self-auto"
-              }
+              href="/members"
+              className="px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-navy text-white font-bold text-sm transition self-start md:self-auto"
             >
-              Contact Admin Desk →
+              View Full Directory →
             </Link>
           </div>
+          </ScrollReveal>
+
           <div
-            className={"grid sm:grid-cols-2 lg:grid-cols-4 gap-6"}
-            id={"home-members-preview"}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+            id="landhi-members-list"
           >
-            <div
-              className={
-                "bg-white rounded-3xl p-6 shadow-card border border-slate-100 hover:shadow-card-hover transition text-center flex flex-col items-center"
-              }
-            >
+            {TEAM_PREVIEW.map((member, index) => (
+              <ScrollReveal key={member.id} delay={index * 0.08} className="h-full">
               <div
-                className={
-                  "w-16 h-16 rounded-2xl bg-brand-dark text-white font-heading font-extrabold text-xl flex items-center justify-center shadow-md mb-4"
-                }
+                className={`group relative bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl ${member.hoverBorderClass} transition-all duration-300 hover:-translate-y-1 h-full`}
               >
-                HK
-              </div>
-              <span
-                className={
-                  "px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-2"
-                }
-              >
-                Owner &amp; Founder
-              </span>
-              <h4
-                className={
-                  "font-heading font-extrabold text-base text-brand-dark"
-                }
-              >
-                Muhammad Haris Kokani
-              </h4>
-              <p className={"text-xs font-semibold text-brand-royal mt-1"}>
-                Founder • Kokan Help Foundation
-              </p>
-              <div
-                className={
-                  "mt-4 pt-3 border-t border-slate-100 w-full text-xs text-slate-500 flex items-center justify-center gap-2"
-                }
-              >
-                <i className={"fa-solid fa-phone text-emerald-600"}></i>
-                <span>0330-2262264</span>
-              </div>
-            </div>
+                {/* Profile content */}
+                <div className="relative flex flex-col items-center text-center px-4 sm:px-5 pt-7 pb-5">
+                  {/* Larger profile image */}
+                  <div className="relative mb-4">
+                    <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-blue-400 to-indigo-500 opacity-20 blur-md group-hover:opacity-40 transition-opacity duration-500" />
 
-            <div
-              className={
-                "bg-white rounded-3xl p-6 shadow-card border border-slate-100 hover:shadow-card-hover transition text-center flex flex-col items-center"
-              }
-            >
-              <div
-                className={
-                  "w-16 h-16 rounded-2xl bg-brand-blue text-white font-heading font-extrabold text-xl flex items-center justify-center shadow-md mb-4"
-                }
-              >
-                SM
-              </div>
-              <span
-                className={
-                  "px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-[11px] font-bold mb-2"
-                }
-              >
-                Core Admin
-              </span>
-              <h4
-                className={
-                  "font-heading font-extrabold text-base text-brand-dark"
-                }
-              >
-                Salman Ahmed Mukadam
-              </h4>
-              <p className={"text-xs font-semibold text-brand-royal mt-1"}>
-                Senior Card &amp; Verification Admin
-              </p>
-              <div
-                className={
-                  "mt-4 pt-3 border-t border-slate-100 w-full text-xs text-slate-500 flex items-center justify-center gap-2"
-                }
-              >
-                <i className={"fa-solid fa-phone text-emerald-600"}></i>
-                <span>0333-3559144</span>
-              </div>
-            </div>
+                    {member.photo ? (
+                      <Image
+                        src={member.photo}
+                        alt={member.name}
+                        width={280}
+                        height={280}
+                        className="relative w-44 h-44 sm:w-44 sm:h-44 md:w-46 md:h-46 lg:w-44 lg:h-44 xl:w-48 xl:h-48 rounded-[1.5rem] object-cover object-top border-4 border-white shadow-xl shadow-blue-900/10 group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                    ) : (
+                      <div
+                        className={`relative w-44 h-44 sm:w-44 sm:h-44 md:w-46 md:h-46 lg:w-44 lg:h-44 xl:w-48 xl:h-48 rounded-[1.5rem] bg-gradient-to-br ${member.avatarGradient} flex items-center justify-center text-white text-5xl font-extrabold border-4 border-white shadow-xl group-hover:scale-[1.03] transition-transform duration-500`}
+                      >
+                        {member.initials}
+                      </div>
+                    )}
 
-            <div
-              className={
-                "bg-white rounded-3xl p-6 shadow-card border border-slate-100 hover:shadow-card-hover transition text-center flex flex-col items-center"
-              }
-            >
-              <div
-                className={
-                  "w-16 h-16 rounded-2xl bg-amber-600 text-white font-heading font-extrabold text-xl flex items-center justify-center shadow-md mb-4"
-                }
-              >
-                TP
-              </div>
-              <span
-                className={
-                  "px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-[11px] font-bold mb-2"
-                }
-              >
-                Core Admin
-              </span>
-              <h4
-                className={
-                  "font-heading font-extrabold text-base text-brand-dark"
-                }
-              >
-                Tariq Mahmood Parkar
-              </h4>
-              <p className={"text-xs font-semibold text-brand-royal mt-1"}>
-                Ration &amp; Family Relief Coordinator
-              </p>
-              <div
-                className={
-                  "mt-4 pt-3 border-t border-slate-100 w-full text-xs text-slate-500 flex items-center justify-center gap-2"
-                }
-              >
-                <i className={"fa-solid fa-phone text-emerald-600"}></i>
-                <span>0321-8200222</span>
-              </div>
-            </div>
+                    {/* Verified badge */}
+                    <span
+                      className="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-emerald-500 border-4 border-white flex items-center justify-center shadow-md"
+                      title="Verified Admin"
+                    >
+                      <i className="fa-solid fa-check text-xs text-white" />
+                    </span>
+                  </div>
 
-            <div
-              className={
-                "bg-white rounded-3xl p-6 shadow-card border border-slate-100 hover:shadow-card-hover transition text-center flex flex-col items-center"
-              }
-            >
-              <div
-                className={
-                  "w-16 h-16 rounded-2xl bg-emerald-700 text-white font-heading font-extrabold text-xl flex items-center justify-center shadow-md mb-4"
-                }
-              >
-                FD
-              </div>
-              <span
-                className={
-                  "px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-[11px] font-bold mb-2"
-                }
-              >
-                Core Admin
-              </span>
-              <h4
-                className={
-                  "font-heading font-extrabold text-base text-brand-dark"
-                }
-              >
-                Dr. Farhan Ahmed Dalvi
-              </h4>
-              <p className={"text-xs font-semibold text-brand-royal mt-1"}>
-                Hospital &amp; Medical Aid Admin
-              </p>
-              <div
-                className={
-                  "mt-4 pt-3 border-t border-slate-100 w-full text-xs text-slate-500 flex items-center justify-center gap-2"
-                }
-              >
-                <i className={"fa-solid fa-phone text-emerald-600"}></i>
-                <span>0300-8255712</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+                  {/* Role badge */}
+                  <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-widest font-extrabold text-blue-700 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full mb-3">
+                    <i className="fa-solid fa-shield-halved" />
+                    {member.badge}
+                  </span>
 
-      <section className={"py-20 bg-white"}>
-        <div className={"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className={"text-center max-w-2xl mx-auto mb-14"}>
-            <span
-              className={
-                "px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider"
-              }
-            >
-              Community Voices
-            </span>
-            <h2
-              className={
-                "font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3"
-              }
-            >
-              How KCP&apos;s New Community Platform Supports Families
-            </h2>
-          </div>
-          <div className={"grid md:grid-cols-3 gap-8"}>
-            <div
-              className={
-                "p-8 rounded-3xl bg-slate-50 border border-slate-100 space-y-4"
-              }
-            >
-              <div className={"flex text-amber-400 text-sm gap-1"}>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-              </div>
-              <p className={"text-slate-700 text-sm leading-relaxed italic"}>
-                &ldquo;Even though my family lives near Bahadurabad, Kokan Help
-                Foundation welcomed us into Kokan Community Pakistan. With our
-                Discount Card, my son received university fee relief and my
-                mother&apos;s hospital checkups became affordable.&rdquo;
-              </p>
-              <div
-                className={
-                  "pt-3 border-t border-slate-200/70 flex items-center gap-3"
-                }
-              >
-                <div
-                  className={
-                    "w-10 h-10 rounded-full bg-brand-blue text-white font-bold flex items-center justify-center"
-                  }
-                >
-                  AK
+                  {/* Name */}
+                  <h3 className="font-heading text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                    {member.name}
+                  </h3>
+
+                  {/* Designation */}
+                  {/*   <p className="text-xs sm:text-sm text-slate-500 mt-1.5 font-medium">
+                       {member.title}
+                     </p> */}
+
+                  {/* Divider */}
+                  <div className="w-10 h-1 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 my-4" />
+
+                  {/* Contact information */}
+                  <a
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70 ${member.hoverBgClass} transition-all duration-300 group/phone`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white text-emerald-600 shadow-sm border border-slate-100 flex items-center justify-center shrink-0 group-hover/phone:bg-emerald-500 group-hover/phone:text-white transition-colors">
+                      <i className="fa-solid fa-phone text-xs" />
+                    </div>
+
+                    <div className="text-left min-w-0 flex-1">
+                      <p className="text-[9px] uppercase tracking-wider text-slate-400 font-bold leading-none mb-1.5">
+                        Contact Number
+                      </p>
+
+                      <p className="text-xs sm:text-sm font-extrabold text-slate-800 tabular-nums break-all">
+                        {member.phone}
+                      </p>
+                    </div>
+
+                    {/* <i className="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover/phone:text-blue-600 transition-colors shrink-0" /> */}
+                  </a>
                 </div>
-                <div>
-                  <div className={"font-bold text-sm text-brand-dark"}>
-                    Abdul Karim Mukadam
-                  </div>
-                  <div className={"text-xs text-slate-500"}>
-                    Discount Cardholder • Gulshan-e-Iqbal
-                  </div>
-                </div>
+
+                {/* Bottom accent */}
+                <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-indigo-500 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
-            </div>
-            <div
-              className={
-                "p-8 rounded-3xl bg-slate-50 border border-slate-100 space-y-4"
-              }
-            >
-              <div className={"flex text-amber-400 text-sm gap-1"}>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-              </div>
-              <p className={"text-slate-700 text-sm leading-relaxed italic"}>
-                &ldquo;Kokan Help Foundation delivers our monthly ration package
-                and essential kitchen supplies directly to our home with utmost
-                respect and privacy. Their support gives elderly families peace
-                of mind.&rdquo;
-              </p>
-              <div
-                className={
-                  "pt-3 border-t border-slate-200/70 flex items-center gap-3"
-                }
-              >
-                <div
-                  className={
-                    "w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center"
-                  }
-                >
-                  ZB
-                </div>
-                <div>
-                  <div className={"font-bold text-sm text-brand-dark"}>
-                    Zainab Bi Parkar
-                  </div>
-                  <div className={"text-xs text-slate-500"}>
-                    Senior Citizen Beneficiary • Saddar
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div
-              className={
-                "p-8 rounded-3xl bg-slate-50 border border-slate-100 space-y-4"
-              }
-            >
-              <div className={"flex text-amber-400 text-sm gap-1"}>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-                <i className={"fa-solid fa-star"}></i>
-              </div>
-              <p className={"text-slate-700 text-sm leading-relaxed italic"}>
-                &ldquo;Having one digital Privilege Card system created by KCP
-                means deserving patients from any neighborhood or Kokani circle
-                can be verified fast for hospital discounts and ambulance
-                assistance.&rdquo;
-              </p>
-              <div
-                className={
-                  "pt-3 border-t border-slate-200/70 flex items-center gap-3"
-                }
-              >
-                <div
-                  className={
-                    "w-10 h-10 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center"
-                  }
-                >
-                  DF
-                </div>
-                <div>
-                  <div className={"font-bold text-sm text-brand-dark"}>
-                    Dr. Farhan Dalvi
-                  </div>
-                  <div className={"text-xs text-slate-500"}>
-                    Medical Panel Coordinator • North Karachi
-                  </div>
-                </div>
-              </div>
-            </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>

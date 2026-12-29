@@ -19,7 +19,7 @@ const loginSchema = z.object({
 /**
  * POST /api/auth/login
  * Authenticates superadmin or active branch admin via Supabase HTTP APIs
- * and sets an HttpOnly HS256 session cookie (`khf_session`).
+ * and sets an HttpOnly HS256 session cookie (`kcp_session`).
  */
 export async function POST(req: NextRequest) {
   try {
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
     const session = unwrapSingle(insertRes);
     const res = jsonOk({ role: actor.role });
 
-    res.cookies.set("khf_session", await signSessionToken(session.id), {
+    res.cookies.set("kcp_session", await signSessionToken(session.id), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",

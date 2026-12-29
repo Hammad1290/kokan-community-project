@@ -4,9 +4,9 @@ import Footer from "@/components/website/layout/Footer";
 import MembersDirectory from "@/components/website/MembersDirectory";
 
 export const metadata = {
-  title: "Owner, Admins & Members | Kokan Community Pakistan",
+  title: "Leadership, Admins & Members | Kokan Community Pakistan",
   description:
-    "Full directory of the Owner, Core Admins, and Working Members serving Kokan Community Pakistan under Kokan Help Foundation.",
+    "Full directory of the President, Core Admins, participating community representatives, and working members serving Kokan Community Pakistan (KCP).",
 };
 
 export default function Page() {

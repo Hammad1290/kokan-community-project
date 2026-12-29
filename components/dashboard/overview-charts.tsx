@@ -189,6 +189,12 @@ export function OverviewCharts({
   ];
 
   // Column chart scaling: starts at max 5, increases as max + 3 (e.g., 10 -> 13)
+  const areaCount = stats.branchData.length;
+  const isCompactAreas = areaCount > 7;
+  const barMaxWidthClass =
+    areaCount > 12 ? "max-w-7" : isCompactAreas ? "max-w-10" : "max-w-16";
+  const areaGapClass = isCompactAreas ? "gap-1.5 sm:gap-2" : "gap-2 sm:gap-4";
+  const areaPadClass = isCompactAreas ? "px-1 sm:px-2" : "px-2 sm:px-4";
   const highestBranchCount = Math.max(
     0,
     ...stats.branchData.map((b) => b.count),
@@ -426,106 +432,119 @@ export function OverviewCharts({
         </div>
       </div>
 
-      {/* BOTTOM: BRANCH VOLUME COLUMN CHART */}
+      {/* BOTTOM: AREA VOLUME COLUMN CHART */}
       <div className="rounded-lg bg-white border border-gray-300 p-4 sm:p-5 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
-            <h2 className="text-base font-bold text-black">Branch Volume</h2>
+            <h2 className="text-base font-bold text-black">Area Volume</h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Issued cards breakdown by branch
+              Issued cards breakdown by area
             </p>
           </div>
           <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold text-black tabular-nums">
-            Total Areas: {stats.branchData.length} 
+            Total Areas: {areaCount}
           </span>
         </div>
 
         {/* Column Chart */}
-        <div className="flex gap-3 items-stretch pt-4">
+        <div className="flex gap-3 items-stretch">
           {/* Y-Axis Labels */}
-          <div className="w-8 h-36 flex flex-col justify-between items-end pr-1 text-[11px] font-semibold text-slate-500 tabular-nums select-none">
-            {yTicks.map((t) => (
-              <span key={t} className="leading-none">
-                {t}
-              </span>
-            ))}
+          <div className="w-8 shrink-0 pt-6 flex flex-col">
+            <div className="h-36 flex flex-col justify-between items-end pr-1 text-[11px] font-semibold text-slate-500 tabular-nums select-none">
+              {yTicks.map((t) => (
+                <span key={t} className="leading-none">
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
 
-          {/* Plot Area + X-Axis Labels */}
-          <div className="flex-1 flex flex-col">
-            <div className="relative h-36 border-l border-b border-gray-300">
-              {/* Horizontal Gridlines */}
-              {yTicks.map((t) => {
-                const topPct = ((yMax - t) / yMax) * 100;
-                return (
-                  <div
-                    key={t}
-                    className="pointer-events-none absolute inset-x-0 border-t border-dashed border-gray-300/80"
-                    style={{ top: `${topPct}%` }}
-                  />
-                );
-              })}
-
-              {/* Columns */}
-              <div className="relative z-10 h-full grid grid-cols-4 gap-4 sm:gap-8 px-4 sm:px-8 items-end">
-                {stats.branchData.map((b) => {
-                  const pct = Math.min(100, (b.count / yMax) * 100);
-                  const isZero = b.count === 0;
-                  const isHovered = hoveredBranch === b.code;
+          {/* Plot Area + X-Axis Labels (always fits without horizontal scroll) */}
+          <div className="flex-1 min-w-0 pt-6">
+            <div className="flex flex-col w-full">
+              <div className="relative h-36 border-l border-b border-gray-300">
+                {/* Horizontal Gridlines */}
+                {yTicks.map((t) => {
+                  const topPct = ((yMax - t) / yMax) * 100;
                   return (
                     <div
-                      key={b.code}
-                      className="h-full flex flex-col items-center justify-end relative group"
-                      onMouseEnter={() => setHoveredBranch(b.code)}
-                      onMouseLeave={() => setHoveredBranch(null)}
-                    >
-                      <span
-                        className="absolute left-1/2 -translate-x-1/2 text-xs font-extrabold text-black tabular-nums pointer-events-none"
-                        style={{
-                          bottom: isZero ? "8px" : `calc(${pct}% + 4px)`,
-                        }}
-                      >
-                        {b.count}
-                      </span>
-
-                      {isHovered && (
-                        <div
-                          className="pointer-events-none absolute left-1/2 -translate-x-1/2 z-20 px-2.5 py-1 rounded-lg bg-black text-white text-[11px] font-semibold whitespace-nowrap shadow-md"
-                          style={{
-                            bottom: isZero ? "28px" : `calc(${pct}% + 24px)`,
-                          }}
-                        >
-                          {b.branch}: {b.count}{" "}
-                          {b.count === 1 ? "Card" : "Cards"}
-                        </div>
-                      )}
-
-                      <div
-                        className={`w-full max-w-16 rounded-t-lg transition-all duration-300 ${
-                          isZero
-                            ? "bg-[#2563EB]/50"
-                            : "bg-[#2563EB] group-hover:bg-[#1D4ED8]"
-                        }`}
-                        style={{
-                          height: isZero ? "4px" : `max(6px, ${pct}%)`,
-                        }}
-                      />
-                    </div>
+                      key={t}
+                      className="pointer-events-none absolute inset-x-0 border-t border-dashed border-gray-300/80"
+                      style={{ top: `${topPct}%` }}
+                    />
                   );
                 })}
-              </div>
-            </div>
 
-            {/* X-Axis Branch Labels */}
-            <div className="grid grid-cols-4 gap-4 sm:gap-8 px-4 sm:px-8 pt-2">
-              {stats.branchData.map((b) => (
+                {/* Columns */}
                 <div
-                  key={b.code}
-                  className="text-center text-xs font-bold text-black truncate"
+                  className={`relative z-10 h-full flex items-end ${areaGapClass} ${areaPadClass}`}
                 >
-                  {b.branch}
+                  {stats.branchData.map((b) => {
+                    const pct = Math.min(100, (b.count / yMax) * 100);
+                    const isZero = b.count === 0;
+                    const isHovered = hoveredBranch === b.code;
+                    return (
+                      <div
+                        key={b.code}
+                        className="flex-1 min-w-0 h-full flex flex-col items-center justify-end relative group"
+                        onMouseEnter={() => setHoveredBranch(b.code)}
+                        onMouseLeave={() => setHoveredBranch(null)}
+                      >
+                        <span
+                          className={`absolute left-1/2 -translate-x-1/2 font-extrabold text-black tabular-nums pointer-events-none ${
+                            isCompactAreas ? "text-[11px]" : "text-xs"
+                          }`}
+                          style={{
+                            bottom: isZero ? "8px" : `calc(${pct}% + 4px)`,
+                          }}
+                        >
+                          {b.count}
+                        </span>
+
+                        {isHovered && (
+                          <div
+                            className="pointer-events-none absolute left-1/2 -translate-x-1/2 z-20 px-2.5 py-1 rounded-lg bg-black text-white text-[11px] font-semibold whitespace-nowrap shadow-md"
+                            style={{
+                              bottom: isZero ? "28px" : `calc(${pct}% + 24px)`,
+                            }}
+                          >
+                            {b.branch}: {b.count}{" "}
+                            {b.count === 1 ? "Card" : "Cards"}
+                          </div>
+                        )}
+
+                        <div
+                          className={`w-full ${barMaxWidthClass} rounded-t-lg transition-all duration-300 ${
+                            isZero
+                              ? "bg-[#2563EB]/50"
+                              : "bg-[#2563EB] group-hover:bg-[#1D4ED8]"
+                          }`}
+                          style={{
+                            height: isZero ? "4px" : `max(6px, ${pct}%)`,
+                          }}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
-              ))}
+              </div>
+
+              {/* X-Axis Area Labels */}
+              <div className={`flex ${areaGapClass} ${areaPadClass} pt-2`}>
+                {stats.branchData.map((b) => (
+                  <div
+                    key={b.code}
+                    title={b.branch}
+                    className={`flex-1 min-w-0 text-center font-bold text-black leading-tight break-words ${
+                      isCompactAreas
+                        ? "text-[10px]"
+                        : "text-[11px] sm:text-xs"
+                    }`}
+                  >
+                    {b.branch}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

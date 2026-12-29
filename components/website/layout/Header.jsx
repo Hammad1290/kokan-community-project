@@ -8,28 +8,24 @@ import Image from "next/image";
 const navItems = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
+    { name: "KCP Members", href: "/members" }, 
   { name: "Welfare Services", href: "/welfare" },
   /*  { name: "Our History", href: "/history" },
   { name: "Members & Leadership", href: "/members" }, */
-  { name: "Contact", href: "/contact" },
+ /*  { name: "Contact", href: "/contact" }, */
 ];
+
 
 const communities = [
   {
     name: "Kokan Help Foundation",
-    href: "/communities/foundation",
+    href: "/communities/khf",
     icon: "fa-hands-holding-circle",
     color: "bg-amber-100 text-amber-700",
   },
   {
-    name: "Bahadurabad Kokan",
-    href: "/communities/bahadurabad",
-    icon: "fa-users",
-    color: "bg-blue-100 text-blue-700",
-  },
-  {
-    name: "Kokan Sahara",
-    href: "/communities/sahara",
+    name: "Kokan Community Landhi",
+    href: "/communities/landhi",
     icon: "fa-hand-holding-heart",
     color: "bg-emerald-100 text-emerald-700",
   },
@@ -151,17 +147,17 @@ export default function Header() {
                 aria-expanded={communityOpen}
                 className={`flex items-center gap-1.5 ${navClass("/communities")}`}
               >
-                <span>Communities Network</span>
+                <span>Our Communities </span>
 
                 <i className="fa-solid fa-chevron-down text-xs opacity-75" />
               </button>
 
               {communityOpen && (
-                <div className="absolute right-0 left-auto mt-3 w-72 max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-2.5 z-50 overflow-hidden">
+                <div className="absolute right-0 left-auto mt-3 w-[310px] max-w-[90vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-2.5 z-50 overflow-hidden">
                   {/* Header */}
                   <div className="p-1 border-b border-slate-100 mb-2 text-center">
                     <p className="text-[13px] font-extrabold uppercase tracking-widest text-brand-navy">
-                      Communities Included
+                      Communities
                     </p>
                   </div>
 
@@ -240,7 +236,7 @@ export default function Header() {
           {/* Mobile Communities */}
           <div className="bg-slate-50 rounded-xl p-3 space-y-1.5">
             <div className="text-xs font-bold uppercase tracking-wider text-slate-400 px-2">
-              Communities Network
+              Our Communities 
             </div>
 
             {communities.map((community) => (

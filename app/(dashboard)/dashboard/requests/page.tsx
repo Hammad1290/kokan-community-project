@@ -167,7 +167,7 @@ export default function RequestsPage() {
                 setReqSearch(e.target.value);
                 setReqPage(1);
               }}
-              placeholder="Search name, phone, branch..."
+              placeholder="Search name, phone, area..."
               className="!pl-10 text-sm"
             />
           </div>
@@ -212,7 +212,7 @@ export default function RequestsPage() {
             <thead className="sticky top-0 z-10">
               <tr>
                 <th>Applicant</th>
-                <th>Branch</th>
+                <th>Area</th>
                 <th>Submitted Date</th>
                 <th>Status</th>
                 <th>Action</th>

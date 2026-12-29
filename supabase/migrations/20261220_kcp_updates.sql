@@ -105,11 +105,11 @@ begin
   for update;
 
   if not found then
-    raise exception 'KHF_ERR:404:Request not found';
+    raise exception 'KCP_ERR:404:Request not found';
   end if;
 
   if v_req.status in ('approved', 'rejected') then
-    raise exception 'KHF_ERR:409:Request already processed';
+    raise exception 'KCP_ERR:409:Request already processed';
   end if;
 
   select
@@ -138,7 +138,7 @@ begin
 
     exit when not v_exists;
     if i = 10 then
-      raise exception 'KHF_ERR:500:Could not generate unique card number';
+      raise exception 'KCP_ERR:500:Could not generate unique card number';
     end if;
   end loop;
 

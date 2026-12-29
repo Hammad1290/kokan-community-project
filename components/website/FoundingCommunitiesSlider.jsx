@@ -5,46 +5,46 @@ import Link from "next/link";
 
 const COMMUNITIES = [
   {
-    href: "/communities/foundation",
-    badge: "Founder & Lead Organization",
+    href: "/communities/khf",
+    badge: "Founding Organization",
     title: "Kokan Help Foundation",
     description:
-      "Established in 2018 in Karachi, KCP created Kokan Community Pakistan to serve deserving families with Discount Cards, monthly ration packs, ambulance & medical support, education, and emergency relief.",
+      "The originating community (KHF) that launched Kokan Community Pakistan to unite area-wise Kokani communities across Pakistan under one Family Support Discount Card platform.",
     badgeClass: "bg-brand-blue text-white",
     activeCardClass: "border-2 border-brand-blue bg-blue-50/40 shadow-lg",
     idleCardClass: "border border-slate-200 bg-white hover:border-brand-blue",
     iconClass: "text-brand-blue",
     titleHoverClass: "group-hover:text-brand-blue",
     linkClass: "text-brand-blue",
-    footerLabel: "KCP Flagship Initiative",
+    footerLabel: "Project Initiator (KHF)",
   },
   {
-    href: "/communities/bahadurabad",
-    badge: "Included Community",
-    title: "Bahadurabad Kokan",
+    href: "/communities/landhi",
+    badge: "Joined Community",
+    title: "Kokan Community Landhi",
     description:
-      "Members and families from the Bahadurabad Kokan community are welcomed into KCP's new community platform to apply for the Privilege Discount Card and access welfare facilities.",
-    badgeClass: "bg-amber-100 text-amber-800",
-    activeCardClass: "border-2 border-amber-500 bg-amber-50/40 shadow-lg",
-    idleCardClass: "border border-slate-200 bg-white hover:border-amber-500",
-    iconClass: "text-amber-600",
-    titleHoverClass: "group-hover:text-amber-700",
-    linkClass: "text-amber-700",
-    footerLabel: "Members Welcome",
-  },
-  {
-    href: "/communities/sahara",
-    badge: "Included Community",
-    title: "Kokan Sahara",
-    description:
-      "Families belonging to Kokan Sahara and surrounding areas can join Kokan Community Pakistan directly to receive school, university, and hospital discounts plus ration aid.",
+      "We warmly welcome and appreciate Kokan Community Landhi as part of Kokan Community Pakistan, standing with us in serving families together.",
     badgeClass: "bg-emerald-100 text-emerald-800",
     activeCardClass: "border-2 border-emerald-500 bg-emerald-50/40 shadow-lg",
     idleCardClass: "border border-slate-200 bg-white hover:border-emerald-500",
     iconClass: "text-emerald-600",
     titleHoverClass: "group-hover:text-emerald-700",
     linkClass: "text-emerald-700",
-    footerLabel: "Members Welcome",
+    footerLabel: "Joined & Appreciated",
+  },
+  {
+    href: "/contact",
+    badge: "Open Invitation",
+    title: "Your Community Can Join",
+    description:
+      "We invite other area-wise Kokani communities across Pakistan to join KCP. Every participating community receives its own profile and helps serve families with the Discount Card.",
+    badgeClass: "bg-amber-100 text-amber-800",
+    activeCardClass: "border-2 border-amber-500 bg-amber-50/40 shadow-lg",
+    idleCardClass: "border border-slate-200 bg-white hover:border-amber-500",
+    iconClass: "text-amber-600",
+    titleHoverClass: "group-hover:text-amber-700",
+    linkClass: "text-amber-700",
+    footerLabel: "Partner With KCP",
   },
 ];
 
@@ -64,10 +64,10 @@ export default function FoundingCommunitiesSlider() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-brand-royal">
-              Created by Kokan Help Foundation • Open to All Communities
+              Started by Kokan Help Foundation (KHF) • Open to All Communities
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1">
-              One Platform Welcoming Every Kokani Community
+              A Growing Platform Inviting Communities Across Pakistan
             </h2>
           </div>
 

@@ -148,7 +148,7 @@ export default function LoginPage() {
             {/* Bottom bar */}
             <div className="relative z-10 flex items-center justify-between gap-4 pt-4 border-t border-white/15">
               <p className="text-xs text-blue-200/90 font-medium">
-                © 2026 {community.name}
+                © {new Date()?.getFullYear() || 2027} {community.name}
               </p>
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="w-6 h-1 rounded-full bg-white" />

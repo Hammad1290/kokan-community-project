@@ -1,4 +1,5 @@
 import "./website.css";
+import MotionProvider from "@/components/website/MotionProvider";
 
 export const metadata = {
   title: "Kokan Community Pakistan",
@@ -25,7 +26,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="antialiased selection:bg-brand-royal selection:text-white legacy-page">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

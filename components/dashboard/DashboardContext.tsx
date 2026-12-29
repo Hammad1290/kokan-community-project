@@ -160,7 +160,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div className="hidden min-[700px]:flex flex-col h-screen overflow-hidden bg-[#F1F4F5]">
+      <div className="hidden min-[700px]:flex flex-col min-h-screen h-screen overflow-hidden bg-[#F1F4F5]">
         {dashboard.isPending ? (
           <div className="flex-1 flex flex-col items-center justify-center p-10 gap-3.5">
             <div className="w-16 h-16 rounded-2xl bg-white border border-[#BFDBFE] shadow-card flex items-center justify-center">
@@ -195,8 +195,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               confirm: setConfirmState,
             }}
           >
-            <main className="flex-1 min-h-0 max-w-7xl w-full mx-auto px-5 py-[50px] flex gap-6 items-stretch">
-              <aside className="w-64 shrink-0 self-start rounded-lg bg-white text-black shadow-card overflow-hidden border border-gray-300">
+            <div className="flex-1 min-h-0 overflow-y-auto flex">
+              <main className="my-auto max-w-7xl w-full mx-auto px-5 py-8 flex gap-6 items-start">
+                <aside className="w-64 shrink-0 rounded-lg bg-white text-black shadow-card overflow-hidden border border-gray-300">
                 <div className="p-5 bg-white border-b border-gray-300">
                   <div className="flex flex-col items-center text-center gap-2">
                     <Avatar src={normalizedData.me?.profile?.photo} size="lg" />
@@ -284,10 +285,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 </div>
               </aside>
 
-              <div className="flex-1 min-w-0 min-h-0 flex flex-col">
-                {children}
-              </div>
-            </main>
+                <div className="flex-1 min-w-0 flex flex-col">
+                  {children}
+                </div>
+              </main>
+            </div>
           </DashboardContext.Provider>
         )}
 

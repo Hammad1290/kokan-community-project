@@ -58,14 +58,19 @@ const DH = 540;
 
 const FOUNDATION_NAME = "Kokan Help Foundation";
 
-/** Permanent text printed on the front of every card (not taken from member data). */
-const OWNER_TITLE = "President";
-const OWNER_NAME = "RIZWAN SAEED BHARDAY";
+/** Label printed on the front of every card above the card holder's name. */
+const CARD_FRONT_TITLE = "MEMBERSHIP CARD";
 
 const NOTES = [
-  "This card is personal and non-transferable. Valid only with a photo ID.",
-  "If found, please return it to the Kokan Help Foundation office.",
+  "Card is valid only before the expiry date.",
+/*   "Misuse or sharing will cancel this card.", */
+  "If found, return to Kokan Help Foundation office.",
 ];
+
+/** Shared card holder name typography so front and back match (fits 27+ letters comfortably). */
+const HOLDER_NAME_SIZE = 38;
+const HOLDER_NAME_MIN = 20;
+const HOLDER_NAME_LINE_HEIGHT = 48;
 
 /** Size of the "Card Holder" / "Valid Thru" labels on the back. */
 const LABEL = 22;
@@ -395,25 +400,30 @@ export function MemberCardView({ card }: { card: MemberCardData }) {
           />
         </div>
 
-        {/* member title + name on the silver wave */}
+        {/* card title + holder name on the silver wave */}
         <div
           style={{ position: "absolute", left: u(44), top: u(408), width: u(768) }}
         >
           <FitText
-            text={OWNER_TITLE}
+            text={CARD_FRONT_TITLE}
             size={28}
             min={12}
             maxWidth={768}
-            lineHeight={40}
+            lineHeight={34}
             style={{ color: NAVY, fontWeight: 600, letterSpacing: ".04em" }}
           />
           <FitText
-            text={OWNER_NAME}
-            size={56}
-            min={24}
+            text={f.name}
+            size={HOLDER_NAME_SIZE}
+            min={HOLDER_NAME_MIN}
             maxWidth={768}
-            lineHeight={62}
-            style={{ color: NAVY, fontWeight: 600, textShadow: EMBOSS(u) }}
+            lineHeight={HOLDER_NAME_LINE_HEIGHT}
+            style={{
+              marginTop: u(4),
+              color: NAVY,
+              fontWeight: 600,
+              textShadow: EMBOSS(u),
+            }}
           />
         </div>
       </CardShell>
@@ -490,11 +500,12 @@ export function MemberCardView({ card }: { card: MemberCardData }) {
           </div>
           <FitText
             text={f.name}
-            size={40}
-            min={22}
+            size={HOLDER_NAME_SIZE}
+            min={HOLDER_NAME_MIN}
             maxWidth={768}
-            lineHeight={52}
+            lineHeight={HOLDER_NAME_LINE_HEIGHT}
             style={{
+              marginTop: u(4),
               color: "#fff",
               fontWeight: 600,
               textShadow: `0 ${u(2)} ${u(4)} rgba(0,0,0,.45)`,
@@ -764,13 +775,13 @@ function drawFront(
     weight: 500, ls: 0.02, color: "#ffffff", shadows: [SOFT(2, 4, 0.4)],
   });
 
-  // member title + name
-  drawText(ctx, OWNER_TITLE, {
-    x: 44, top: 408, lineHeight: 26, size: 20, min: 12, maxWidth: 768,
+  // card title + holder name
+  drawText(ctx, CARD_FRONT_TITLE, {
+    x: 44, top: 408, lineHeight: 34, size: 28, min: 12, maxWidth: 768,
     weight: 600, ls: 0.04, color: NAVY,
   });
-  drawText(ctx, OWNER_NAME, {
-    x: 44, top: 434, lineHeight: 62, size: 56, min: 24, maxWidth: 768,
+  drawText(ctx, f.name, {
+    x: 44, top: 446, lineHeight: HOLDER_NAME_LINE_HEIGHT, size: HOLDER_NAME_SIZE, min: HOLDER_NAME_MIN, maxWidth: 768,
     weight: 600, color: NAVY, shadows: EMBOSS_SHADOWS,
   });
 
@@ -792,7 +803,8 @@ function drawBack(
     weight: 600, ls: 0.06, color: NAVY, shadows: EMBOSS_SHADOWS,
   });
 
-  // card holder
+  // card holder (set label font before computing baseline so metrics aren't inherited from the 72px card number)
+  setFont(ctx, 500, LABEL, 0.04);
   const holderBase = baselineOf(ctx, 248, 30, LABEL);
   drawText(ctx, "Card Holder", {
     x: 44, top: 248, lineHeight: 30, size: LABEL, weight: 500, ls: 0.04,
@@ -825,7 +837,7 @@ function drawBack(
     ctx.fillText(" )", cursorX, holderBase);
   }
   drawText(ctx, f.name, {
-    x: 44, top: 278, lineHeight: 52, size: 46, min: 22, maxWidth: 768,
+    x: 44, top: 282, lineHeight: HOLDER_NAME_LINE_HEIGHT, size: HOLDER_NAME_SIZE, min: HOLDER_NAME_MIN, maxWidth: 768,
     weight: 600, color: "#ffffff", shadows: [SOFT(2, 4, 0.45)],
   });
 

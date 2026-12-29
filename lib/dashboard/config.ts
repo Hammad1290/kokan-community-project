@@ -1,5 +1,5 @@
 /**
- * Static community branding, branch directory, and form dropdown options.
+ * Static community branding, area directory, and form dropdown options.
  */
 export interface BranchOption {
   value: string;
@@ -14,10 +14,14 @@ export const community = {
   officeReturnAddress:
     "If found, please return to Kokan Community Pakistan Head Office.",
   branches: [
-    { value: "KHI", label: "Karachi" },
-    { value: "HYD", label: "Hyderabad" },
-    { value: "ISB", label: "Islamabad" },
-    { value: "LHR", label: "Lahore" },
+    { value: "52", label: "North Karachi" },
+    { value: "53", label: "Surjani" },
+    { value: "54", label: "Landhi" },
+    { value: "55", label: "Korangi" },
+    { value: "56", label: "Keamari" },
+    { value: "57", label: "Baldiya" },
+    { value: "58", label: "Malir" },
+    { value: "59", label: "Other Area" },
   ] as BranchOption[],
   logo: "/logo.png",
   headerImage: "/logo.png",

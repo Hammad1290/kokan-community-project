@@ -2,12 +2,37 @@ import TopBar from "@/components/website/layout/TopBar";
 import Header from "@/components/website/layout/Header";
 import Footer from "@/components/website/layout/Footer";
 import ContactForm from "@/components/website/ContactForm";
+import ScrollReveal from "@/components/website/ScrollReveal";
 
 export const metadata = {
   title: "Contact | Kokan Community Pakistan",
   description:
-    "Contact Kokan Help Foundation & Kokan Community Pakistan for Privilege Discount Cards, school/university/hospital partnerships, or ration and emergency support.",
+    "Contact Kokan Community Pakistan (KCP) and Kokan Help Foundation (KHF) for the Family Support Discount Card, institution partnerships, or joining with your community.",
 };
+
+// Dynamic contact details — update office address, phones, or email here.
+const CONTACT_DETAILS = [
+  {
+    id: "office",
+    icon: "fa-building",
+    iconBgClass: "bg-brand-blue",
+    title: "Kokan Help Foundation (KHF) Office",
+    lines: [
+      "Al Raheem Arcade, Sector 10, North Karachi, Pakistan",
+      "Phone: 0330-2262264 / 0343-3089373",
+    ],
+  },
+  {
+    id: "email",
+    icon: "fa-envelope-open-text",
+    iconBgClass: "bg-emerald-600",
+    title: "Official Email & Inquiries",
+    lines: [
+      "Kokanhelpfoundation123@gmail.com",
+      "For Family Discount Card, Community Joining & Partner MoUs",
+    ],
+  },
+];
 
 export default function Page() {
   return (
@@ -23,45 +48,41 @@ export default function Page() {
                   Get In Touch
                 </span>
                 <h1 className="font-heading text-4xl font-extrabold text-brand-dark">
-                  Connect With Kokan Help Foundation
+                  Connect With Kokan Community Pakistan
                 </h1>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Whether you wish to contribute Zakat/Sadaqah, register your
-                  school, university, or hospital as a Privilege Discount Card
-                  partner, or request ration and emergency welfare assistance,
-                  our desk is here to help.
+                  Whether you want to apply for the Family Support Discount
+                  Card, bring your area-wise community into KCP, or partner your
+                  school, laboratory, or medical store with us, our team is
+                  ready to connect.
                 </p>
                 <div className="space-y-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center shrink-0">
-                      <i className="fa-solid fa-building" />
+                  {CONTACT_DETAILS.map((detail, index) => (
+                    <ScrollReveal key={detail.id} delay={index * 0.08} yOffset={16}>
+                    <div
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4"
+                    >
+                      <div
+                        className={`w-10 h-10 rounded-xl ${detail.iconBgClass} text-white flex items-center justify-center shrink-0`}
+                      >
+                        <i className={`fa-solid ${detail.icon}`} />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-sm text-brand-dark">
+                          {detail.title}
+                        </h4>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          {detail.lines.map((line, index) => (
+                            <span key={line}>
+                              {line}
+                              {index < detail.lines.length - 1 && <br />}
+                            </span>
+                          ))}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-brand-dark">
-                        Kokan Help Foundation Office
-                      </h4>
-                      <p className="text-xs text-slate-600 mt-1">
-                        Al Raheem Arcade, Sector 10, North Karachi, Pakistan
-                        <br />
-                        Phone: 0330-2262264 / 0333-3559144
-                      </p>
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                      <i className="fa-solid fa-envelope-open-text" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-brand-dark">
-                        Official Email &amp; Welfare Inquiries
-                      </h4>
-                      <p className="text-xs text-slate-600 mt-1">
-                        Email: <strong>kokanhelpfoundation66@gmail.com</strong>
-                        <br />
-                        For Donations, Zakat, Ration Aid &amp; Institutional MoUs
-                      </p>
-                    </div>
-                  </div>
+                    </ScrollReveal>
+                  ))}
                 </div>
               </div>
               <div className="lg:col-span-7 bg-slate-50 rounded-3xl p-8 border border-slate-200/80">

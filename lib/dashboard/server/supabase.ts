@@ -13,7 +13,7 @@ export class ApiError extends Error {
 }
 
 const globalCache = globalThis as unknown as {
-  khfSupabaseV2?: SupabaseClient;
+  kcpSupabaseV2?: SupabaseClient;
 };
 
 /**
@@ -21,8 +21,8 @@ const globalCache = globalThis as unknown as {
  * All queries go through Supabase's HTTPS Data API (`/rest/v1/*`) — no TCP connection pooler.
  */
 export function getSupabase(): SupabaseClient {
-  if (globalCache.khfSupabaseV2) {
-    return globalCache.khfSupabaseV2;
+  if (globalCache.kcpSupabaseV2) {
+    return globalCache.kcpSupabaseV2;
   }
 
   const rawUrl = process.env.SUPABASE_URL?.trim();
@@ -37,7 +37,7 @@ export function getSupabase(): SupabaseClient {
   // Normalize to scheme + host (strips accidental `/rest/v1` or trailing paths)
   const url = new URL(rawUrl).origin;
 
-  globalCache.khfSupabaseV2 = createClient(url, serviceRoleKey, {
+  globalCache.kcpSupabaseV2 = createClient(url, serviceRoleKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
@@ -45,12 +45,12 @@ export function getSupabase(): SupabaseClient {
     },
   });
 
-  return globalCache.khfSupabaseV2;
+  return globalCache.kcpSupabaseV2;
 }
 
 /**
  * Executes a PostgreSQL RPC function over Supabase HTTP (`/rest/v1/rpc/<fnName>`).
- * Converts `KHF_ERR:<status>:<message>` SQL errors into `ApiError`.
+ * Converts `KCP_ERR:<status>:<message>` SQL errors into `ApiError`.
  */
 export async function callRpc<T = any>(
   fnName: string,
@@ -60,7 +60,7 @@ export async function callRpc<T = any>(
   const { data, error } = await supabase.rpc(fnName, params ?? {});
 
   if (error) {
-    const match = (error.message || "").match(/^KHF_ERR:(\d{3}):(.*)$/);
+    const match = (error.message || "").match(/^KCP_ERR:(\d{3}):(.*)$/);
     if (match) {
       throw new ApiError(Number(match[1]), match[2].trim());
     }

@@ -69,7 +69,7 @@ export async function uploadPhoto(file: unknown): Promise<{
     "photo.jpg",
   );
   form.set("fileName", `${crypto.randomUUID()}.jpg`);
-  form.set("folder", "/khf");
+  form.set("folder", "/KCP");
   form.set("isPrivateFile", "true");
 
   const response = await fetch("https://upload.imagekit.io/api/v1/files/upload", {

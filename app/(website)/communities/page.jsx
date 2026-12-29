@@ -5,38 +5,51 @@ import Footer from "@/components/website/layout/Footer";
 import Reveal from "@/components/website/Reveal";
 
 export const metadata = {
-  title: "Communities Network | Kokan Community Pakistan",
+  title: "Communities | Kokan Community Pakistan",
   description:
-    "Created by Kokan Help Foundation — welcoming members from Bahadurabad Kokan, Kokan Sahara, and other local communities onto one welfare platform.",
+    "Kokan Community Pakistan (KCP) was initiated by Kokan Help Foundation (KHF). Kokan Community Landhi is a participating community, and other communities across Pakistan are welcome to join.",
 };
 
-const PILLARS = [
+// Dynamic key-value list of communities — add a new entry here when another community joins KCP.
+const COMMUNITIES_LIST = [
   {
+    id: "khf",
     icon: "fa-hands-holding-circle",
-    label: "Founder & Lead Organization",
-    title: "Kokan Help Foundation",
-    subtitle: "Discount Card, Ration Drives, Ambulance & Education",
+    label: "Founding Organization",
+    title: "Kokan Help Foundation (KHF)",
+    subtitle: "Project Initiator • Started KCP",
     description:
-      "Established in 2018, KCP created Kokan Community Pakistan to deliver Privilege Discount Cards, monthly ration kits, medical aid, and youth training.",
-    href: "/communities/foundation",
+      "The community that initiated Kokan Community Pakistan to invite area-wise Kokani communities across Pakistan onto one shared platform starting with the Family Support Discount Card.",
+    href: "/communities/khf",
+    ctaLabel: "Explore profile →",
+    badgeClass: "text-brand-blue",
+    iconBgClass: "bg-blue-50 text-brand-blue",
   },
   {
-    icon: "fa-users",
-    label: "Included Community",
-    title: "Bahadurabad Kokan",
-    subtitle: "Central Karachi Neighborhood Circle",
-    description:
-      "Families from the Bahadurabad Kokan community are welcomed into our new platform to apply for Discount Cards and connect neighbors with KCP aid.",
-    href: "/communities/bahadurabad",
-  },
-  {
+    id: "landhi",
     icon: "fa-hand-holding-heart",
-    label: "Included Community",
-    title: "Kokan Sahara",
-    subtitle: "Community Care & Family Solidarity",
+    label: "Joined Community",
+    title: "Kokan Community Landhi",
+    subtitle: "Participating Community on KCP",
     description:
-      "Members belonging to Kokan Sahara can register directly under KCP's community platform for school, university, hospital, and ration support.",
-    href: "/communities/sahara",
+      "We warmly welcome and sincerely thank Kokan Community Landhi for joining Kokan Community Pakistan and standing with us to serve community families.",
+    href: "/communities/landhi",
+    ctaLabel: "View welcome profile →",
+    badgeClass: "text-emerald-700",
+    iconBgClass: "bg-emerald-50 text-emerald-700",
+  },
+  {
+    id: "join",
+    icon: "fa-handshake-angle",
+    label: "Open Invitation",
+    title: "Join With Your Community",
+    subtitle: "Welcoming Area-Wise Communities",
+    description:
+      "We invite other Kokani communities across Pakistan to join the KCP platform. Whenever a community joins, we create its dedicated profile and recognize its contribution.",
+    href: "/contact",
+    ctaLabel: "Connect with KCP →",
+    badgeClass: "text-amber-700",
+    iconBgClass: "bg-amber-50 text-amber-700",
   },
 ];
 
@@ -47,49 +60,55 @@ export default function Page() {
       <Header />
       <main>
         <section className="bg-brand-navy text-white py-20">
-          <div className="max-w-7xl mx-auto px-4">
-            <p className="text-blue-200 uppercase tracking-widest text-sm">
-              Created by Kokan Help Foundation
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className="text-blue-200 uppercase tracking-widest text-sm font-semibold">
+              Started by Kokan Help Foundation (KHF)
             </p>
             <h1 className="text-4xl md:text-5xl font-extrabold mt-3">
-              One New Community. Welcoming Members From All Circles.
+              Communities Participating in KCP
             </h1>
             <p className="text-blue-100 mt-5 max-w-3xl leading-8">
-              Kokan Help Foundation launched Kokan Community Pakistan so
-              individuals belonging to Bahadurabad Kokan, Kokan Sahara, or any
-              other Kokani community can access one Discount Card and welfare
-              support system.
+              Kokan Community Pakistan is a growing initiative welcoming
+              area-wise communities across Pakistan to work together and serve
+              families. Right now, Kokan Community Landhi has joined us
+              alongside our founding community, Kokan Help Foundation — and our
+              doors are open to many more.
             </p>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 py-16">
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid md:grid-cols-3 gap-7">
-            {PILLARS.map((pillar) => (
+            {COMMUNITIES_LIST.map((community) => (
               <Reveal
-                key={pillar.href}
+                key={community.id}
                 as="article"
-                className="rounded-3xl bg-white border border-slate-100 shadow-card hover:shadow-card-hover transition p-8"
+                className="rounded-3xl bg-white border border-slate-100 shadow-card hover:shadow-card-hover transition p-8 flex flex-col"
               >
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue grid place-items-center text-2xl">
-                  <i className={`fa-solid ${pillar.icon}`} />
+                <div
+                  className={`w-14 h-14 rounded-2xl ${community.iconBgClass} grid place-items-center text-2xl`}
+                >
+                  <i className={`fa-solid ${community.icon}`} />
                 </div>
-                <p className="text-xs uppercase tracking-wider font-bold text-brand-blue mt-6">
-                  {pillar.label}
+                <p
+                  className={`text-xs uppercase tracking-wider font-bold mt-6 ${community.badgeClass}`}
+                >
+                  {community.label}
                 </p>
                 <h2 className="text-2xl font-extrabold text-brand-dark mt-2">
-                  {pillar.title}
+                  {community.title}
                 </h2>
                 <p className="text-sm text-amber-700 font-bold mt-2">
-                  {pillar.subtitle}
+                  {community.subtitle}
                 </p>
-                <p className="text-sm text-slate-600 leading-7 mt-4">
-                  {pillar.description}
+                <p className="text-sm text-slate-600 leading-7 mt-4 flex-1">
+                  {community.description}
                 </p>
                 <Link
-                  href={pillar.href}
+                  href={community.href}
                   className="inline-block mt-6 text-sm font-bold text-brand-blue hover:text-brand-navy"
                 >
-                  Explore community →
+                  {community.ctaLabel}
                 </Link>
               </Reveal>
             ))}

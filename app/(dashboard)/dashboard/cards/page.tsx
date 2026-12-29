@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import {
   Ban,
+  Check,
+  Copy,
   CreditCard,
   Eye,
   RotateCw,
@@ -20,7 +22,6 @@ import {
 import { useDashboard } from "@/components/dashboard/DashboardContext";
 import {
   CardViewModal,
-  StatusBadge,
   fullName,
   getCardStatus,
 } from "@/components/dashboard/shared";
@@ -34,6 +35,40 @@ type CardsModal =
 
 const PAGE_SIZE = 10;
 
+function getStatusStyles(status: string) {
+  const s = String(status || "").toLowerCase();
+  if (s === "active") {
+    return {
+      dot: "bg-emerald-500",
+      text: "text-emerald-700",
+      rowBorder: "border-l-emerald-500",
+      label: "Active",
+    };
+  }
+  if (s === "blocked") {
+    return {
+      dot: "bg-rose-500",
+      text: "text-rose-600",
+      rowBorder: "border-l-rose-500",
+      label: "Blocked",
+    };
+  }
+  if (s === "expired") {
+    return {
+      dot: "bg-amber-500",
+      text: "text-amber-700",
+      rowBorder: "border-l-amber-500",
+      label: "Expired",
+    };
+  }
+  return {
+    dot: "bg-slate-400",
+    text: "text-slate-600",
+    rowBorder: "border-l-slate-300",
+    label: status || "Unknown",
+  };
+}
+
 /**
  * Issued Cards Registry Page (`/dashboard/cards`).
  */
@@ -45,6 +80,14 @@ export default function CardsPage() {
   const [cardSearch, setCardSearch] = useState("");
   const [cardPage, setCardPage] = useState(1);
   const [modal, setModal] = useState<CardsModal>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopy = (id: string, num?: string) => {
+    if (!num) return;
+    navigator.clipboard.writeText(num.split("-")[1]);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1500);
+  };
 
   const filteredCards = useMemo(() => {
     const q = cardSearch.trim().toLowerCase();
@@ -100,62 +143,106 @@ export default function CardsPage() {
           </div>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-auto flex flex-col">
-          <table className="w-full ">
-            <thead className="sticky top-0 z-10">
-              <tr>
-                <th className="w-[140px]">Card Number</th>
-                <th>Member</th>
-                <th>Branch</th>
-                <th>Expiry Date</th>
-                <th>Status</th>
-                <th>Action</th>
+        <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto flex flex-col">
+          <table className="w-full border-collapse">
+            <thead className="sticky top-0 z-10 bg-slate-50 border-b border-slate-200">
+              <tr className="text-left text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th className="py-3 px-3.5 whitespace-nowrap">Card Number</th>
+                <th className="py-3 px-3.5 whitespace-nowrap">Member</th>
+                <th className="py-3 px-3.5 whitespace-nowrap">Area</th>
+                <th className="py-3 px-3.5 whitespace-nowrap">Expiry Date</th>
+                <th className="py-3 px-3.5 whitespace-nowrap text-right">
+                  Action
+                </th>
               </tr>
             </thead>
             {pagedCards.length > 0 && (
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {pagedCards.map((c) => {
                   const cStatus = getCardStatus(c);
+                  const statusUI = getStatusStyles(cStatus);
                   const memberName = fullName(c?.profile);
                   const isBlocked = Boolean(c?.blocked);
+                  const isCopied = copiedId === c.id;
+
                   return (
                     <tr
                       key={c.id}
-                      className="bg-white hover:bg-slate-100 transition-colors"
+                      className={`bg-white hover:bg-slate-50/80 transition-colors `}
                     >
-                      <td className="w-[140px] whitespace-nowrap">
-                        <span className="inline-block w-[140px] text-center truncate px-3 py-1 rounded-lg bg-black text-white font-bold text-xs tabular-nums">
-                          {c?.number || "—"}
-                        </span>
+                      {/* Card Number + Copy Button Only */}
+                      <td className="py-3 px-3.5 whitespace-nowrap">
+                        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200">
+                          <span className="font-mono font-bold text-xs text-slate-900 tabular-nums">
+                            {c?.number || "—"}
+                          </span>
+                          {c?.number && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(c.id, c.number)}
+                              title={isCopied ? "Copied!" : "Copy Card Number"}
+                              className="text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+                            >
+                              {isCopied ? (
+                                <Check size={13} className="text-emerald-600" />
+                              ) : (
+                                <Copy size={13} />
+                              )}
+                            </button>
+                          )}
+                        </div>
                       </td>
-                      <td>
-                        <div className="flex items-center gap-3">
-                          <Avatar src={c?.profile?.photo} size="sm" />
-                          <div>
-                            <p className="font-bold text-black text-sm">
+
+                      {/* Member with Status Dot on Avatar */}
+                      <td className="py-3 px-3.5 whitespace-nowrap">
+                        <div className="flex items-center gap-2.5">
+                          <div className="relative shrink-0">
+                            <Avatar src={c?.profile?.photo} size="sm" />
+                            <span
+                              title={statusUI.label}
+                              className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white ${statusUI.dot}`}
+                            />
+                          </div>
+                          <div className="leading-tight">
+                            <p className="font-semibold text-slate-900 text-sm whitespace-nowrap">
                               {memberName}
                             </p>
-                            <p className="text-xs text-black tabular-nums">
+                            <p className="text-xs text-black tabular-nums mt-0.5 whitespace-nowrap">
                               {c?.profile?.phone || "—"}
                             </p>
                           </div>
                         </div>
                       </td>
-                      <td>
-                        <span className="px-2.5 py-1 rounded-lg bg-slate-100 border border-gray-300 text-black font-semibold text-xs">
+
+                      {/* Area */}
+                      <td className="py-3 px-3.5 whitespace-nowrap">
+                        <span className="inline-block px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-medium text-xs whitespace-nowrap">
                           {getBranchLabel(c?.profile?.branch)}
                         </span>
                       </td>
-                      <td className="text-black tabular-nums whitespace-nowrap">
-                        {formatDateSafe(c?.expiry, false)}
+
+                      {/* Expiry Date + Inline Status Text */}
+                      <td className="py-3 px-3.5 whitespace-nowrap">
+                        <div className="leading-tight">
+                          <p className="text-sm font-medium text-slate-700 tabular-nums whitespace-nowrap">
+                            {formatDateSafe(c?.expiry, false)}
+                          </p>
+                          <p
+                            className={`text-[11px] font-semibold mt-0.5 flex items-center gap-1 whitespace-nowrap ${statusUI.text}`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${statusUI.dot}`}
+                            />
+                            {statusUI.label}
+                          </p>
+                        </div>
                       </td>
-                      <td>
-                        <StatusBadge value={cStatus} />
-                      </td>
-                      <td>
-                        <div className="flex items-center ">
+
+                      {/* Action */}
+                      <td className="py-3 px-3.5 whitespace-nowrap">
+                        <div className="flex items-center justify-end gap-1">
                           <IconButton
-                            icon={<CreditCard size={20} />}
+                            icon={<CreditCard size={18} />}
                             tooltip="View Card"
                             tone="brand"
                             onClick={() =>
@@ -163,7 +250,7 @@ export default function CardsPage() {
                             }
                           />
                           <IconButton
-                            icon={<Eye size={20} />}
+                            icon={<Eye size={18} />}
                             tooltip="View Details"
                             tone="default"
                             onClick={() =>
@@ -175,7 +262,7 @@ export default function CardsPage() {
                               <IconButton
                                 icon={
                                   isBlocked ? (
-                                    <ShieldCheck size={17} />
+                                    <ShieldCheck size={16} />
                                   ) : (
                                     <Ban size={15} />
                                   )
@@ -207,7 +294,7 @@ export default function CardsPage() {
                                 }
                               />
                               <IconButton
-                                icon={<RotateCw size={20} />}
+                                icon={<RotateCw size={18} />}
                                 tooltip="Renew Card"
                                 tone="amber"
                                 onClick={() =>

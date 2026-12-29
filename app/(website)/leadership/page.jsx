@@ -6,29 +6,42 @@ import Reveal from "@/components/website/Reveal";
 export const metadata = {
   title: "Leadership | Kokan Community Pakistan",
   description:
-    "Leadership and welfare desks at Kokan Community Pakistan, created by Kokan Help Foundation.",
+    "Leadership and coordination desks at Kokan Community Pakistan (KCP), initiated by Kokan Help Foundation (KHF).",
 };
 
-const TEAMS = [
+// Dynamic desks list — edit titles or descriptions here.
+const LEADERSHIP_DESKS = [
   {
+    id: "card-desk",
+    icon: "fa-id-card-clip",
     name: "Executive & Card Verification Desk",
     description:
-      "Oversees Privilege Discount Card reviews, approvals, and partner coordination.",
+      "Oversees Family Support Discount Card applications, verification, and issuance.",
+    org: "Kokan Community Pakistan",
   },
   {
-    name: "Education & Universities Desk",
+    id: "university-desk",
+    icon: "fa-graduation-cap",
+    name: "University Partnerships Desk",
     description:
-      "Manages school and university fee concessions plus IT & English Language training.",
+      "Coordinates our signed agreement with Al-Kawthar University for cardholder families.",
+    org: "Kokan Community Pakistan",
   },
   {
-    name: "Healthcare & Ambulance Desk",
+    id: "expansion-desk",
+    icon: "fa-handshake-angle",
+    name: "Upcoming Partners Desk",
     description:
-      "Coordinates partner hospital discounts, medical supplies, and ambulance transport.",
+      "Works on future agreements with schools, diagnostic laboratories, and medical stores.",
+    org: "Kokan Community Pakistan",
   },
   {
-    name: "Ration & Family Relief Desk",
+    id: "community-desk",
+    icon: "fa-users",
+    name: "Community Outreach Desk",
     description:
-      "Handles confidential family verification, monthly ration drives, and burial care.",
+      "Welcomes participating communities like Kokan Community Landhi and invites new communities to join.",
+    org: "Kokan Help Foundation (KHF)",
   },
 ];
 
@@ -39,30 +52,30 @@ export default function Page() {
       <Header />
       <main>
         <section className="bg-brand-navy text-white py-20">
-          <div className="max-w-7xl mx-auto px-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <p className="text-blue-200 uppercase tracking-widest text-sm">
-              Kokan Help Foundation Departments
+              Kokan Community Pakistan Desks
             </p>
             <h1 className="text-4xl md:text-5xl font-extrabold mt-3">
-              Leadership &amp; Welfare Desks
+              Leadership &amp; Coordination Desks
             </h1>
             <p className="text-blue-100 mt-5 max-w-3xl leading-8">
-              Explore the dedicated teams managing Kokan Community Pakistan on
-              behalf of Kokan Help Foundation to serve families across every
-              community.
+              Explore the teams coordinating Kokan Community Pakistan (KCP),
+              initiated by Kokan Help Foundation (KHF) to serve families with
+              the Family Support Discount Card.
             </p>
           </div>
         </section>
-        <section className="max-w-7xl mx-auto px-4 py-16">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TEAMS.map((team) => (
+            {LEADERSHIP_DESKS.map((team) => (
               <Reveal
-                key={team.name}
+                key={team.id}
                 as="article"
                 className="rounded-2xl border border-slate-200 bg-white p-7 shadow-card hover:shadow-card-hover transition"
               >
                 <div className="w-20 h-20 rounded-full bg-blue-100 text-brand-blue grid place-items-center text-2xl mx-auto">
-                  <i className="fa-solid fa-user-tie" />
+                  <i className={`fa-solid ${team.icon}`} />
                 </div>
                 <h2 className="text-lg font-bold text-brand-dark text-center mt-5">
                   {team.name}
@@ -71,7 +84,7 @@ export default function Page() {
                   {team.description}
                 </p>
                 <p className="text-xs text-brand-blue font-semibold text-center mt-4">
-                  Kokan Help Foundation
+                  {team.org}
                 </p>
               </Reveal>
             ))}

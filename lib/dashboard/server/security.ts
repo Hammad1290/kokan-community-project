@@ -115,7 +115,7 @@ export function verifyRequestOrigin(req: NextRequest): void {
 }
 
 /**
- * Verifies the `khf_session` cookie and checks active session + staff account via Supabase HTTP APIs.
+ * Verifies the `kcp_session` cookie and checks active session + staff account via Supabase HTTP APIs.
  * Automatically rejects expired sessions, disabled accounts, and soft-deleted admins.
  */
 export async function requireStaff(
@@ -125,7 +125,7 @@ export async function requireStaff(
   let sid: unknown;
   try {
     const verified = await jwtVerify(
-      req.cookies.get("khf_session")?.value || "",
+      req.cookies.get("kcp_session")?.value || "",
       getJwtSecret(),
       { algorithms: ["HS256"] },
     );

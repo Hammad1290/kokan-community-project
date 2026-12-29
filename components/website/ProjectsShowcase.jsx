@@ -1,67 +1,69 @@
 "use client";
 
 import { useState } from "react";
+import ScrollReveal from "@/components/website/ScrollReveal";
 
 const FILTERS = [
-  { key: "all", label: "All KCP Programs" },
-  { key: "card", label: "Discount Card" },
-  { key: "ration", label: "Food & Ration" },
-  { key: "healthcare", label: "Healthcare & Ambulance" },
-  { key: "education", label: "Education & Skills" },
+  { key: "all", label: "All Card Services" },
+  { key: "active", label: "Signed Partner" },
+  { key: "education", label: "(In Progress) Services" },
+ /*  { key: "education", label: "Schools (In Progress)" },
+  { key: "health", label: "Labs & Medical Stores" }, */
+  { key: "future", label: "Future Services" },
 ];
 
 const PROJECTS = [
   {
-    category: "card",
-    badge: "KCP Privilege Card",
-    badgeClass: "bg-brand-navy text-white",
-    title: "Unified Discount Card for All Communities",
-    description:
-      "Members from any Kokani or local community apply once via our form to unlock verified fee concessions at schools & universities and discounts at partner hospitals.",
-    metricLabel: "Partner Network: Schools & Hospitals",
-    progressLabel: "Active Registration",
-    progressClass: "text-brand-blue",
-    barClass: "bg-brand-blue",
-    width: "90%",
-  },
-  {
-    category: "ration",
-    badge: "Food Security",
-    badgeClass: "bg-amber-100 text-amber-800",
-    title: "Monthly Ration & Essential Family Kits",
-    description:
-      "Confidential doorstep distribution of staple groceries, cooking essentials, and Ramadan hampers for deserving families, widows, and low-income households.",
-    metricLabel: "Families Supported Monthly: 1,200+",
-    progressLabel: "96% Target Met",
-    progressClass: "text-amber-700",
-    barClass: "bg-amber-600",
-    width: "96%",
-  },
-  {
-    category: "healthcare",
-    badge: "Medical & Emergency",
+    category: "active",
+    badge: "Active Partner",
     badgeClass: "bg-emerald-100 text-emerald-800",
-    title: "Ambulance, Medical Supplies & Hospital Aid",
+    title: "Al-Kawthar University",
     description:
-      "Rapid-response ambulance shifting, emergency medicines, diagnostic lab discounts, and timely financial help for critical hospital treatments.",
-    metricLabel: "24/7 Emergency Medical Response",
-    progressLabel: "88% Active",
+      "Our first officially signed university partner for the KCP Family Support Discount Card. Any eligible family member can benefit using the family's card.",
+    metricLabel: "Status: Signed & Active",
+    progressLabel: "Live Now",
     progressClass: "text-emerald-700",
     barClass: "bg-emerald-600",
-    width: "88%",
+    width: "100%",
   },
   {
     category: "education",
-    badge: "Youth & Education",
+    badge: "In Progress",
     badgeClass: "bg-blue-100 text-brand-blue",
-    title: "IT & English Institute + Tuition Relief",
+    title: "Partner Schools",
     description:
-      "School and university fee concessions alongside KCP's IT & English Language training courses—equipping youth with Graphic Design, computing, and career skills.",
-    metricLabel: "Students & Trainees Empowered",
-    progressLabel: "92% Enrolled",
+      "We are actively coordinating with schools to expand family tuition and fee discount benefits under the KCP Family Support Card. Partner names will be announced upon signing.",
+    metricLabel: "Status: Discussions Underway",
+    progressLabel: "Coming Soon",
     progressClass: "text-brand-blue",
     barClass: "bg-brand-royal",
-    width: "92%",
+    width: "55%",
+  },
+  {
+    category: "education",
+    badge: "In Progress",
+    badgeClass: "bg-amber-100 text-amber-800",
+    title: "Diagnostic Laboratories & Medical Stores",
+    description:
+      "Agreements are being worked on with diagnostic laboratories and medical stores so cardholder families can receive concessions on tests and medicines.",
+    metricLabel: "Status: Onboarding Soon",
+    progressLabel: "Coming Soon",
+    progressClass: "text-amber-700",
+    barClass: "bg-amber-600",
+    width: "45%",
+  },
+  {
+    category: "future",
+    badge: "Roadmap",
+    badgeClass: "bg-slate-200 text-slate-700",
+    title: "More Services Coming Soon",
+    description:
+      "Just like the Family Support Discount Card, Kokan Community Pakistan plans to introduce additional community support services as more communities join us.",
+    metricLabel: "Status: Future Expansion",
+    progressLabel: "Planned",
+    progressClass: "text-slate-600",
+    barClass: "bg-brand-navy",
+    width: "30%",
   },
 ];
 
@@ -76,18 +78,19 @@ export default function ProjectsShowcase() {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <ScrollReveal>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 mb-12">
           <div>
             <span className="px-3.5 py-1.5 rounded-full bg-blue-50 text-brand-blue text-xs font-bold uppercase tracking-wider">
-              Kokan Help Foundation Impact
+              Discount Card Roadmap
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-brand-dark mt-3">
-              Active Welfare Programs &amp; Community Services
+              Current &amp; Upcoming Services
             </h2>
-            <p className="text-slate-600 mt-2 max-w-2xl">
-              Every initiative below is organized by Kokan Help Foundation to
-              deliver practical, dignified support to families across all
-              participating communities.
+            <p className="text-slate-600 mt-2 max-w-xl">
+              Al-Kawthar University is our first signed partner for the Family
+              Support Discount Card, while partnerships with schools,
+              laboratories, and medical stores are actively in progress.
             </p>
           </div>
 
@@ -111,12 +114,13 @@ export default function ProjectsShowcase() {
             })}
           </div>
         </div>
+        </ScrollReveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, index) => (
+            <ScrollReveal key={project.title} delay={index * 0.08} className="h-full">
             <div
-              key={project.title}
-              className="rounded-2xl border border-slate-200 p-6 bg-slate-50/60 hover:bg-white hover:shadow-card transition"
+              className="rounded-2xl border border-slate-200 p-6 bg-slate-50/60 hover:bg-white hover:shadow-card transition h-full"
             >
               <span
                 className={`px-3 py-1 rounded-full text-[11px] font-bold ${project.badgeClass}`}
@@ -144,6 +148,7 @@ export default function ProjectsShowcase() {
                 </div>
               </div>
             </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

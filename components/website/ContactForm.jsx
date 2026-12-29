@@ -42,12 +42,11 @@ export default function ContactForm() {
             Department / Inquiry Type
           </label>
           <select className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-brand-blue">
-            <option>Privilege Discount Card Desk (KCP)</option>
-            <option>Monthly Ration &amp; Essential Family Aid</option>
-            <option>Schools &amp; Universities Concession Desk</option>
-            <option>Hospitals, Ambulance &amp; Medical Aid</option>
-            <option>Partner MoU Request (School / University / Hospital)</option>
-            <option>Donations, Zakat &amp; General Inquiry</option>
+            <option>Family Support Discount Card Desk (KCP)</option>
+            <option>Join KCP With Our Area Community</option>
+            <option>Al-Kawthar University Concession Inquiry</option>
+            <option>Partner MoU Request (School / Lab / Medical Store)</option>
+            <option>General Inquiry &amp; Support</option>
           </select>
         </div>
         <div>
